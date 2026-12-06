@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/albertomh/dj-craft-tally/compare/0.7.0...0.8.0) (2026-12-06)
+
+
+### Features
+
+* Add imperial measurement units ([#120](https://github.com/albertomh/dj-craft-tally/issues/120)) ([7b9fc80](https://github.com/albertomh/dj-craft-tally/commit/7b9fc8014a6c9f3eaafa22f64edd262f6b8dcb37))
+
 ## [0.7.0](https://github.com/albertomh/dj-craft-tally/compare/0.6.0...0.7.0) (2026-12-05)
 
 
