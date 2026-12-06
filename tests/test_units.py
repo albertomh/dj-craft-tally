@@ -33,6 +33,17 @@ def test_initial_units_define_dimensions_and_base_scales() -> None:
         "s",
         "min",
         "h",
+        "oz",
+        "lb",
+        "in",
+        "ft",
+        "yd",
+        "in2",
+        "ft2",
+        "yd2",
+        "imp_pt",
+        "imp_qt",
+        "imp_gal",
     }
     assert Unit.objects.get(code="item").display_decimal_places == 0
 
@@ -102,3 +113,26 @@ def test_unit_display_precision_is_bounded_and_not_editable(gram):
         username="admin", password="test"
     )
     assert unit_admin.get_form(request).base_fields.keys() == {"code"}
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("code", "base", "scale"),
+    [
+        ("oz", "g", "28.349523"),
+        ("lb", "g", "453.59237"),
+        ("in", "mm", "25.4"),
+        ("ft", "mm", "304.8"),
+        ("yd", "mm", "914.4"),
+        ("in2", "mm2", "645.16"),
+        ("ft2", "mm2", "92903.04"),
+        ("yd2", "mm2", "836127.36"),
+        ("imp_pt", "mL", "568.26125"),
+        ("imp_qt", "mL", "1136.5225"),
+        ("imp_gal", "mL", "4546.09"),
+    ],
+)
+def test_imperial_unit_scales(code, base, scale):
+    unit = Unit.objects.get(code=code)
+    assert unit.base_unit.code == base
+    assert unit.scale_to_base == Decimal(scale)
