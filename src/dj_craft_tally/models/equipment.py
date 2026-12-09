@@ -33,6 +33,12 @@ class Equipment(models.Model):
     technology = models.CharField(max_length=100, blank=True)
     manufacturer = models.CharField(max_length=100, blank=True)
     model = models.CharField(max_length=100, blank=True)
+    acquired_on = models.DateField(
+        _("Purchased or first used on"),
+        blank=True,
+        null=True,
+        help_text=_("Date purchased or first put into use, if known."),
+    )
     notes = models.TextField(blank=True)
 
     class Meta:

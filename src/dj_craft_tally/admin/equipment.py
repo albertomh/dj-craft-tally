@@ -48,8 +48,9 @@ class EquipmentAdmin(DateTimeLayoutAdmin):
         "technology",
         "manufacturer",
         "model",
+        "acquired_on",
     )
-    list_filter: ClassVar = ("workshop", "kind")
+    list_filter: ClassVar = ("workshop", "kind", "acquired_on")
     search_fields: ClassVar = (
         "name",
         "manufacturer",
