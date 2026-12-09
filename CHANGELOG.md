@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/albertomh/dj-craft-tally/compare/0.8.0...0.9.0) (2026-12-09)
+
+
+### Features
+
+* **equipment:** Record an optional acquisition or first-use date ([#124](https://github.com/albertomh/dj-craft-tally/issues/124)) ([2a89adf](https://github.com/albertomh/dj-craft-tally/commit/2a89adff0940d34aac726f977ffb28e5a879d110))
+
 ## [0.8.0](https://github.com/albertomh/dj-craft-tally/compare/0.7.0...0.8.0) (2026-12-06)
 
 
