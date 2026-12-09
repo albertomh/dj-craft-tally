@@ -44,6 +44,15 @@ class Migration(migrations.Migration):
                 ("technology", models.CharField(blank=True, max_length=100)),
                 ("manufacturer", models.CharField(blank=True, max_length=100)),
                 ("model", models.CharField(blank=True, max_length=100)),
+                (
+                    "acquired_on",
+                    models.DateField(
+                        blank=True,
+                        null=True,
+                        verbose_name="Purchased or first used on",
+                        help_text="Date purchased or first put into use, if known.",
+                    ),
+                ),
                 ("notes", models.TextField(blank=True)),
                 (
                     "workshop",
