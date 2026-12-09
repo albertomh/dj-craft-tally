@@ -250,6 +250,7 @@ class ActivityAdmin(FeedbackRecordedByAdminMixin, DateTimeLayoutAdmin):
         "cost",
         "outcome",
         "recorded_by",
+        "planned_for",
         "occurred_at",
         "notes",
     )
@@ -260,6 +261,7 @@ class ActivityAdmin(FeedbackRecordedByAdminMixin, DateTimeLayoutAdmin):
     )
     list_display: ClassVar = (
         "occurred_at_link",
+        "planned_for",
         "project_link",
         "name",
         "workshop",

@@ -53,6 +53,14 @@ class Migration(migrations.Migration):
                         max_length=20,
                     ),
                 ),
+                (
+                    "planned_for",
+                    models.DateTimeField(
+                        blank=True,
+                        help_text="Planned start time.",
+                        null=True,
+                    ),
+                ),
                 ("occurred_at", models.DateTimeField()),
                 (
                     "recorded_at",

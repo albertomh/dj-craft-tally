@@ -386,6 +386,11 @@ class Activity(models.Model):
         related_name="craft_activities",
         help_text=_("The user who recorded this activity, if known."),
     )
+    planned_for = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text=_("Planned start time."),
+    )
     occurred_at = models.DateTimeField(
         null=True, blank=True, help_text=_("Use when the time is known.")
     )
