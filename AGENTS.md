@@ -77,8 +77,11 @@ or creating a circular dependency.
 
 ## GitHub Actions
 
-Pin every third-party action in workflow files to a full commit SHA, with its
-human-readable release tag in a trailing comment. Do not use mutable version tags.
+Reference third-party actions by their full release version tag, such as
+`actions/checkout@v7.0.1`. Do not use commit SHAs or mutable major-version tags
+such as `@v7`.  
+Keep `.github/workflows/actions.lock` up to date by running `gh actions-lock`
+when adding or updating action references. Do not edit the lockfile by hand.
 
 ## Git
 
