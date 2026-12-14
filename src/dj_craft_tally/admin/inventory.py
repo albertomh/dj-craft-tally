@@ -55,7 +55,9 @@ class InventoryTransactionAdmin(DateTimeLayoutAdmin):
             return format_html(r'<a href="{}">{}</a>', url, project)
         return "-"
 
-    @admin.action(description=_("Post selected draft transactions"))
+    @admin.action(
+        permissions=["change"], description=_("Post selected draft transactions")
+    )
     def post_transactions(self, request, queryset):
         for entry in queryset:
             try:
