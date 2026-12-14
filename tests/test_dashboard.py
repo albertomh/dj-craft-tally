@@ -124,7 +124,6 @@ def test_dashboard_context_formats_expenditure_periods(
     create_priced_lot(
         material=material,
         quantity_per_package=1,
-        received_at="2026-04-01T00:00Z",
         purchase_amount=Decimal("12.50"),
         purchase_currency=Currency.objects.get(code="GBP"),
     )
