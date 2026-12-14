@@ -88,3 +88,18 @@ def test_project_status_history_inline_orders_newest_first():
         Project.Status.ACTIVE,
         Project.Status.PLANNED,
     ]
+
+
+@pytest.mark.django_db
+def test_partial_save_only_records_persisted_status_changes(workshop):
+    project = Project.objects.create(name="Tray", workshop=workshop)
+    project.status = Project.Status.ACTIVE
+    project.description = "Walnut"
+    project.save(update_fields=["description"])
+
+    assert project.status_changes.count() == 1
+    project.save(update_fields=["status"])
+    assert list(project.status_changes.values_list("previous_status", "status")) == [
+        ("", "planned"),
+        ("planned", "active"),
+    ]

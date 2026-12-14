@@ -129,7 +129,7 @@ class Project(models.Model):
                 ProjectStatusChange.objects.create(
                     project=self, status=self.status, occurred_at=self.created_at
                 )
-            elif previous_status != self.status:
+            elif previous_status is not None and previous_status != self.status:
                 ProjectStatusChange.objects.create(
                     project=self,
                     previous_status=previous_status,
