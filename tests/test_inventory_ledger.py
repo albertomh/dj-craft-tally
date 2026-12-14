@@ -154,3 +154,22 @@ def test_line_rejects_mismatched_lot_and_moving_transactions(workshop, material)
     )
     with pytest.raises(ValidationError, match="cannot be moved"):
         line.save()
+
+
+@pytest.mark.django_db
+def test_material_unit_preserves_reservations_and_reorder_thresholds(workshop, material):
+    project = workshop.projects.create(name="Vase")
+    schedule = project.schedule_entries.create(starts_at="2026-01-01T12:00Z")
+    reservation = schedule.stock_reservations.create(material=material, quantity=5)
+    material.unit = Unit.objects.get(code="kg")
+    with pytest.raises(ValidationError, match="cannot change"):
+        material.save()
+
+    with pytest.raises(ValidationError, match="cannot change"):
+        material.full_clean()
+
+    reservation.delete()
+    equipment = workshop.equipment.create(name="Printer")
+    equipment.material_associations.create(material=material, reserve_quantity=10)
+    with pytest.raises(ValidationError, match="cannot change"):
+        material.save(update_fields=["unit"])
