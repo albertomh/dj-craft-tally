@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/albertomh/dj-craft-tally/compare/0.9.0...0.10.0) (2026-12-14)
+
+
+### Features
+
+* Support planned activity start times ([#128](https://github.com/albertomh/dj-craft-tally/issues/128)) ([b84bddb](https://github.com/albertomh/dj-craft-tally/commit/b84bddbbc35e57dd03d10028bc5f9686e9fbd833))
+
 ## [0.9.0](https://github.com/albertomh/dj-craft-tally/compare/0.8.0...0.9.0) (2026-12-09)
 
 
