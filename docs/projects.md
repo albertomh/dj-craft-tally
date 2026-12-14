@@ -24,6 +24,11 @@ Create an **Activity** with a name and workshop. Optionally link a project, blue
 equipment, process step and financial transaction from the same workshop. If a project is
 selected, the workshop can be inferred. Add a timestamp when known, an outcome and notes as
 needed. Activities can also stand alone for maintenance or other work.  
+Activities can be planned ahead by setting `planned_for`. This optional start time is
+independent of `occurred_at`: planning or rescheduling does not record that work occurred,
+change the project's status, or post inventory movements. Clear it to remove the plan.
+Host projects can add collaboration and assignment interfaces around these activities.
+
 Activities can optionally identify the user who recorded them through `recorded_by`.
 
 Use the activity's inline forms to record:
