@@ -4,6 +4,7 @@ from http import HTTPStatus
 import pytest
 from django.contrib import admin, messages
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from django.core.exceptions import ValidationError
 from django.test import RequestFactory, override_settings
 from django.utils import timezone
@@ -154,3 +155,22 @@ def test_post_transactions_reports_validation_errors(workshop, monkeypatch):
     assert reported == [
         ("['An inventory transaction needs at least one line.']", messages.ERROR)
     ]
+
+
+@pytest.mark.django_db
+def test_post_action_requires_change_permission():
+    request = RequestFactory().get("/")
+    user = get_user_model().objects.create_user(username="reader", is_staff=True)
+    user.user_permissions.add(
+        Permission.objects.get(codename="view_inventorytransaction")
+    )
+    request.user = user
+    transaction_admin = admin.site._registry[InventoryTransaction]
+    assert transaction_admin.has_view_permission(request)
+    assert "post_transactions" not in transaction_admin.get_actions(request)
+
+    user.user_permissions.add(
+        Permission.objects.get(codename="change_inventorytransaction")
+    )
+    request.user = get_user_model().objects.get(pk=user.pk)
+    assert "post_transactions" in transaction_admin.get_actions(request)
