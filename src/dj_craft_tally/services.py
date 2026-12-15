@@ -24,8 +24,8 @@ class ConsumableForecastError(ValueError):
     """Raised when a consumable forecast receives invalid parameters."""
 
 
-INVALID_MONTHS_MESSAGE = "months must be at least 1."
-NAIVE_AS_OF_MESSAGE = "as_of must be timezone-aware."
+INVALID_MONTHS_MESSAGE = _("months must be at least 1.")
+NAIVE_AS_OF_MESSAGE = _("as_of must be timezone-aware.")
 
 
 class TotalForPeriod(TypedDict):

@@ -96,4 +96,62 @@ class Migration(migrations.Migration):
                 ],
             },
         ),
+        migrations.AlterField(
+            model_name="workshop",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Created at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="workshop",
+            name="description",
+            field=models.TextField(blank=True, verbose_name="Description"),
+        ),
+        migrations.AlterField(
+            model_name="workshop",
+            name="name",
+            field=models.CharField(max_length=200, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="workshopmembership",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Created at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="workshopmembership",
+            name="role",
+            field=models.CharField(
+                choices=[("owner", "Owner"), ("member", "Member")],
+                default="member",
+                max_length=16,
+                verbose_name="Role",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="workshopmembership",
+            name="user",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="crafttally_workshop_memberships",
+                to=settings.AUTH_USER_MODEL,
+                verbose_name="User",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="workshopmembership",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="memberships",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
     ]

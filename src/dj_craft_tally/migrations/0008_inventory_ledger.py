@@ -152,4 +152,130 @@ class Migration(migrations.Migration):
                 name="inventory_transaction_line_quantity_nonzero",
             ),
         ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="activity",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="inventory_transactions",
+                to="crafttally.activity",
+                verbose_name="Activity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="kind",
+            field=models.CharField(
+                choices=[
+                    ("receive", "Received"),
+                    ("produce", "Produced"),
+                    ("consume", "Consumed"),
+                    ("adjust", "Adjusted"),
+                ],
+                max_length=16,
+                verbose_name="Type",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="occurred_at",
+            field=models.DateTimeField(verbose_name="Occurred at"),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="posted",
+            field=models.BooleanField(
+                default=False, editable=False, verbose_name="Posted"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="project",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="inventory_transactions",
+                to="crafttally.project",
+                verbose_name="Project",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="recorded_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Recorded at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="reference",
+            field=models.CharField(blank=True, max_length=200, verbose_name="Reference"),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransaction",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="inventory_transactions",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransactionline",
+            name="material",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="inventory_lines",
+                to="crafttally.material",
+                verbose_name="Material",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransactionline",
+            name="material_lot",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="inventory_lines",
+                to="crafttally.materiallot",
+                verbose_name="Material lot",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransactionline",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransactionline",
+            name="quantity",
+            field=models.DecimalField(
+                decimal_places=6,
+                help_text="Quantity in the material's stock unit.",
+                max_digits=15,
+                verbose_name="Quantity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="inventorytransactionline",
+            name="transaction",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="lines",
+                to="crafttally.inventorytransaction",
+                verbose_name="Transaction",
+            ),
+        ),
     ]

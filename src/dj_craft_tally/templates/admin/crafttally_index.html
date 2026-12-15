@@ -13,7 +13,7 @@
     </a>
     <a class="ct-card" href="{% url 'admin:crafttally_equipment_changelist' %}">
       <span class="ct-count">{{ equipment_count }}</span>
-      <span class="ct-label">{% translate "Equipment" %}</span>
+      <span class="ct-label">{% translate "Equipment" context "plural" %}</span>
     </a>
     <a class="ct-card" href="{% url 'admin:crafttally_material_changelist' %}">
       <span class="ct-count">{{ material_count }}</span>

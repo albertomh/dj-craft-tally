@@ -170,4 +170,164 @@ class Migration(migrations.Migration):
                 fields=("activity", "name"), name="unique_activity_measurement"
             ),
         ),
+        migrations.AlterField(
+            model_name="activity",
+            name="blueprint",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activities",
+                to="crafttally.blueprint",
+                verbose_name="Blueprint",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="equipment",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activities",
+                to="crafttally.equipment",
+                verbose_name="Equipment",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="name",
+            field=models.CharField(max_length=100, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="occurred_at",
+            field=models.DateTimeField(
+                blank=True,
+                help_text="Use when the time is known.",
+                null=True,
+                verbose_name="Occurred at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="outcome",
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ("success", "Success"),
+                    ("failure", "Failure"),
+                    ("partial_success", "Partial success"),
+                ],
+                max_length=20,
+                verbose_name="Outcome",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="planned_for",
+            field=models.DateTimeField(
+                blank=True,
+                help_text="Planned start time.",
+                null=True,
+                verbose_name="Planned for",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="project",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activities",
+                to="crafttally.project",
+                verbose_name="Project",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="recorded_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Recorded at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="recorded_by",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="The user who recorded this activity, if known.",
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="craft_activities",
+                to=settings.AUTH_USER_MODEL,
+                verbose_name="Recorded by",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="reference",
+            field=models.CharField(
+                blank=True, max_length=200, unique=True, verbose_name="Reference"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="workshop",
+            field=models.ForeignKey(
+                blank=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activities",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymeasurement",
+            name="activity",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="measurements",
+                to="crafttally.activity",
+                verbose_name="Activity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymeasurement",
+            name="name",
+            field=models.CharField(max_length=100, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="activitymeasurement",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="activitymeasurement",
+            name="quantity",
+            field=models.DecimalField(
+                decimal_places=6,
+                max_digits=15,
+                validators=[django.core.validators.MinValueValidator(Decimal("0"))],
+                verbose_name="Quantity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymeasurement",
+            name="unit",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activity_measurements",
+                to="crafttally.unit",
+                verbose_name="Unit",
+            ),
+        ),
     ]

@@ -135,4 +135,99 @@ class Migration(migrations.Migration):
                 ],
             },
         ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="kind",
+            field=models.CharField(
+                choices=[
+                    ("3d_printer", "3D printer"),
+                    ("laser_cutter", "Laser cutter"),
+                    ("cnc_machine", "CNC machine"),
+                    ("cutting_machine", "Cutting machine"),
+                    ("other", "Other"),
+                ],
+                default="other",
+                max_length=32,
+                verbose_name="Type",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="manufacturer",
+            field=models.CharField(
+                blank=True, max_length=100, verbose_name="Manufacturer"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="model",
+            field=models.CharField(blank=True, max_length=100, verbose_name="Model"),
+        ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="name",
+            field=models.CharField(max_length=200, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="technology",
+            field=models.CharField(blank=True, max_length=100, verbose_name="Technology"),
+        ),
+        migrations.AlterField(
+            model_name="equipment",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="equipment",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="equipmentmaterial",
+            name="equipment",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="material_associations",
+                to="crafttally.equipment",
+                verbose_name="Equipment",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="equipmentmaterial",
+            name="material",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="equipment_associations",
+                to="crafttally.material",
+                verbose_name="Material",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="equipmentmaterial",
+            name="reserve_quantity",
+            field=models.DecimalField(
+                decimal_places=6,
+                default=Decimal("0"),
+                help_text="Minimum quantity to retain in the material's stock unit before reordering.",
+                max_digits=15,
+                validators=[django.core.validators.MinValueValidator(Decimal("0"))],
+                verbose_name="Reorder threshold",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="equipmentmaterial",
+            name="role",
+            field=models.CharField(
+                choices=[("input", "Input"), ("replacement", "Replacement")],
+                default="input",
+                max_length=16,
+                verbose_name="Role",
+            ),
+        ),
     ]

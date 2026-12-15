@@ -20,34 +20,44 @@ class CurrencyTransaction(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        "Workshop", on_delete=models.PROTECT, related_name="transactions"
+        "Workshop",
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="transactions",
     )
-    created_at = models.DateTimeField(default=timezone.now)
-    description = models.CharField(max_length=500)
+    created_at = models.DateTimeField(_("Created at"), default=timezone.now)
+    description = models.CharField(_("Description"), max_length=500)
     amount = models.DecimalField(
+        _("Amount"),
         max_digits=15,
         decimal_places=6,
         help_text=_("Negative for expenses, positive for income."),
     )
     currency = models.ForeignKey(
-        "Currency", on_delete=models.PROTECT, related_name="transactions"
+        "Currency",
+        verbose_name=_("Currency"),
+        on_delete=models.PROTECT,
+        related_name="transactions",
     )
     category = models.CharField(
+        _("Category"),
         max_length=255,
         blank=True,
         help_text=_("Optional category or account path, such as workshop:tools."),
     )
     payment_account = models.CharField(
+        _("Payment account"),
         max_length=255,
         blank=True,
         help_text=_("Optional payment account or other source of funds."),
     )
-    merchant = models.CharField(max_length=255, blank=True)
-    order_reference = models.CharField(max_length=255, blank=True)
-    url = models.URLField(max_length=1000, blank=True)
-    notes = models.TextField(blank=True)
+    merchant = models.CharField(_("Merchant"), max_length=255, blank=True)
+    order_reference = models.CharField(_("Order reference"), max_length=255, blank=True)
+    url = models.URLField(_("URL"), max_length=1000, blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
     project = models.ForeignKey(
         "Project",
+        verbose_name=_("Project"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -56,6 +66,7 @@ class CurrencyTransaction(models.Model):
 
     material_lot = models.OneToOneField(
         "MaterialLot",
+        verbose_name=_("Material lot"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -66,6 +77,7 @@ class CurrencyTransaction(models.Model):
     )
     equipment = models.ForeignKey(
         "Equipment",
+        verbose_name=_("Equipment"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -73,6 +85,8 @@ class CurrencyTransaction(models.Model):
     )
 
     class Meta:
+        verbose_name = _("Financial transaction")
+        verbose_name_plural = _("Financial transactions")
         ordering = ("-created_at", "description")
 
     def __str__(self):

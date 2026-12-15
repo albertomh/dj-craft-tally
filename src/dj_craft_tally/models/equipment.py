@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from dj_craft_tally.identifiers import uuid7
 from dj_craft_tally.models.core import Workshop
@@ -26,24 +27,27 @@ class Equipment(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="equipment"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="equipment",
     )
-    name = models.CharField(max_length=200)
-    kind = models.CharField(max_length=32, choices=Kind, default=Kind.OTHER)
-    technology = models.CharField(max_length=100, blank=True)
-    manufacturer = models.CharField(max_length=100, blank=True)
-    model = models.CharField(max_length=100, blank=True)
+    name = models.CharField(_("Name"), max_length=200)
+    kind = models.CharField(_("Type"), max_length=32, choices=Kind, default=Kind.OTHER)
+    technology = models.CharField(_("Technology"), max_length=100, blank=True)
+    manufacturer = models.CharField(_("Manufacturer"), max_length=100, blank=True)
+    model = models.CharField(_("Model"), max_length=100, blank=True)
     acquired_on = models.DateField(
         _("Purchased or first used on"),
         blank=True,
         null=True,
         help_text=_("Date purchased or first put into use, if known."),
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Equipment")
-        verbose_name_plural = _("Equipment")
+        verbose_name_plural = pgettext_lazy("plural", "Equipment")
         ordering = ("name",)
         constraints = (
             models.UniqueConstraint(

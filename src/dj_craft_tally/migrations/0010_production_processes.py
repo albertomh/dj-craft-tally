@@ -193,4 +193,152 @@ class Migration(migrations.Migration):
                 fields=("process", "sequence"), name="unique_process_step_sequence"
             ),
         ),
+        migrations.AlterModelOptions(
+            name="process",
+            options={
+                "ordering": ("name",),
+                "verbose_name": "Process",
+                "verbose_name_plural": "Processes",
+            },
+        ),
+        migrations.AlterModelOptions(
+            name="processstep",
+            options={
+                "ordering": ("process", "sequence"),
+                "verbose_name": "Process step",
+                "verbose_name_plural": "Process steps",
+            },
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="activity",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="materials",
+                to="crafttally.activity",
+                verbose_name="Activity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="inventory_line",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="Optional posted inventory line for this material and activity.",
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="material_observations",
+                to="crafttally.inventorytransactionline",
+                verbose_name="Inventory line",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="material",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="step_observations",
+                to="crafttally.material",
+                verbose_name="Material",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="quantity",
+            field=models.DecimalField(
+                blank=True,
+                decimal_places=6,
+                max_digits=15,
+                null=True,
+                validators=[django.core.validators.MinValueValidator(Decimal("0"))],
+                verbose_name="Quantity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="role",
+            field=models.CharField(
+                choices=[("input", "Input"), ("output", "Output"), ("waste", "Waste")],
+                max_length=16,
+                verbose_name="Role",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activitymaterial",
+            name="unit",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="step_material_observations",
+                to="crafttally.unit",
+                verbose_name="Unit",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="process",
+            name="description",
+            field=models.TextField(blank=True, verbose_name="Description"),
+        ),
+        migrations.AlterField(
+            model_name="process",
+            name="name",
+            field=models.CharField(max_length=200, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="process",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="processes",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="processstep",
+            name="instructions",
+            field=models.TextField(blank=True, verbose_name="Instructions"),
+        ),
+        migrations.AlterField(
+            model_name="processstep",
+            name="name",
+            field=models.CharField(max_length=100, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="processstep",
+            name="process",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="steps",
+                to="crafttally.process",
+                verbose_name="Process",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="processstep",
+            name="sequence",
+            field=models.PositiveIntegerField(
+                validators=[django.core.validators.MinValueValidator(1)],
+                verbose_name="Step number",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="process_step",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="The process step this activity follows.",
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activities",
+                to="crafttally.processstep",
+                verbose_name="Process step",
+            ),
+        ),
     ]

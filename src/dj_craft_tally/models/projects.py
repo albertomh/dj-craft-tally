@@ -9,6 +9,7 @@ from django.core.validators import MinValueValidator
 from django.db import models, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import pgettext_lazy
 
 from dj_craft_tally._media import sniff_content_type
 from dj_craft_tally.identifiers import uuid7
@@ -51,20 +52,28 @@ class Project(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="projects"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="projects",
     )
-    name = models.CharField(max_length=200)
+    name = models.CharField(_("Name"), max_length=200)
     blueprint = models.ForeignKey(
         Blueprint,
+        verbose_name=_("Blueprint"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="projects",
     )
-    status = models.CharField(max_length=16, choices=Status, default=Status.PLANNED)
-    description = models.TextField(blank=True)
-    created_at = models.DateTimeField(default=timezone.now, editable=False)
-    completed_at = models.DateTimeField(null=True, blank=True)
+    status = models.CharField(
+        _("Status"), max_length=16, choices=Status, default=Status.PLANNED
+    )
+    description = models.TextField(_("Description"), blank=True)
+    created_at = models.DateTimeField(
+        _("Created at"), default=timezone.now, editable=False
+    )
+    completed_at = models.DateTimeField(_("Completed at"), null=True, blank=True)
 
     class Meta:
         verbose_name = _("Project")
@@ -145,13 +154,20 @@ class ProjectStatusChange(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     project = models.ForeignKey(
-        Project, on_delete=models.CASCADE, related_name="status_changes"
+        Project,
+        verbose_name=_("Project"),
+        on_delete=models.CASCADE,
+        related_name="status_changes",
     )
-    previous_status = models.CharField(max_length=16, choices=Project.Status, blank=True)
-    status = models.CharField(max_length=16, choices=Project.Status)
-    occurred_at = models.DateTimeField()
-    recorded_at = models.DateTimeField(default=timezone.now, editable=False)
-    notes = models.TextField(blank=True)
+    previous_status = models.CharField(
+        _("Previous status"), max_length=16, choices=Project.Status, blank=True
+    )
+    status = models.CharField(_("Status"), max_length=16, choices=Project.Status)
+    occurred_at = models.DateTimeField(_("Occurred at"))
+    recorded_at = models.DateTimeField(
+        _("Recorded at"), default=timezone.now, editable=False
+    )
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Project status change")
@@ -185,11 +201,18 @@ class ProjectSchedule(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     project = models.ForeignKey(
-        Project, on_delete=models.CASCADE, related_name="schedule_entries"
+        Project,
+        verbose_name=_("Project"),
+        on_delete=models.CASCADE,
+        related_name="schedule_entries",
     )
-    starts_at = models.DateTimeField(help_text=_("When work is planned to begin."))
-    status = models.CharField(max_length=16, choices=Status, default=Status.SCHEDULED)
-    notes = models.TextField(blank=True)
+    starts_at = models.DateTimeField(
+        _("Starts at"), help_text=_("When work is planned to begin.")
+    )
+    status = models.CharField(
+        _("Status"), max_length=16, choices=Status, default=Status.SCHEDULED
+    )
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Project schedule entry")
@@ -213,18 +236,25 @@ class ProjectStockReservation(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     schedule_entry = models.ForeignKey(
-        ProjectSchedule, on_delete=models.CASCADE, related_name="stock_reservations"
+        ProjectSchedule,
+        verbose_name=_("Schedule entry"),
+        on_delete=models.CASCADE,
+        related_name="stock_reservations",
     )
     material = models.ForeignKey(
-        Material, on_delete=models.PROTECT, related_name="project_stock_reservations"
+        Material,
+        verbose_name=_("Material"),
+        on_delete=models.PROTECT,
+        related_name="project_stock_reservations",
     )
     quantity = models.DecimalField(
+        _("Quantity"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         validators=[MinValueValidator(Decimal("0.000001"))],
         help_text=_("Quantity in the material's stock unit."),
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Project stock reservation")
@@ -261,13 +291,17 @@ class Process(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="processes"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="processes",
     )
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
+    name = models.CharField(_("Name"), max_length=200)
+    description = models.TextField(_("Description"), blank=True)
 
     class Meta:
         ordering = ("name",)
+        verbose_name = _("Process")
         verbose_name_plural = _("Processes")
         constraints = (
             models.UniqueConstraint(
@@ -283,12 +317,18 @@ class ProcessStep(models.Model):
     """A named, ordered instruction within a reusable process."""
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
-    process = models.ForeignKey(Process, on_delete=models.CASCADE, related_name="steps")
-    sequence = models.PositiveIntegerField(validators=[MinValueValidator(1)])
-    name = models.CharField(max_length=100)
-    instructions = models.TextField(blank=True)
+    process = models.ForeignKey(
+        Process, verbose_name=_("Process"), on_delete=models.CASCADE, related_name="steps"
+    )
+    sequence = models.PositiveIntegerField(
+        _("Step number"), validators=[MinValueValidator(1)]
+    )
+    name = models.CharField(_("Name"), max_length=100)
+    instructions = models.TextField(_("Instructions"), blank=True)
 
     class Meta:
+        verbose_name = _("Process step")
+        verbose_name_plural = _("Process steps")
         ordering = ("process", "sequence")
         constraints = (
             models.UniqueConstraint(
@@ -336,18 +376,24 @@ class Activity(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="activities", blank=True
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="activities",
+        blank=True,
     )
     project = models.ForeignKey(
         Project,
+        verbose_name=_("Project"),
         on_delete=models.PROTECT,
         related_name="activities",
         null=True,
         blank=True,
     )
-    name = models.CharField(max_length=100)
+    name = models.CharField(_("Name"), max_length=100)
     process_step = models.ForeignKey(
         ProcessStep,
+        verbose_name=_("Process step"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -356,6 +402,7 @@ class Activity(models.Model):
     )
     blueprint = models.ForeignKey(
         Blueprint,
+        verbose_name=_("Blueprint"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -363,23 +410,26 @@ class Activity(models.Model):
     )
     equipment = models.ForeignKey(
         Equipment,
+        verbose_name=_("Equipment"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="activities",
     )
-    reference = models.CharField(max_length=200, blank=True, unique=True)
+    reference = models.CharField(_("Reference"), max_length=200, blank=True, unique=True)
     cost = models.ForeignKey(
         "CurrencyTransaction",
+        verbose_name=_("Cost"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="activities",
         help_text=_("The cost associated with this activity."),
     )
-    outcome = models.CharField(max_length=20, choices=Outcome, blank=True)
+    outcome = models.CharField(_("Outcome"), max_length=20, choices=Outcome, blank=True)
     recorded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
+        verbose_name=_("Recorded by"),
         null=True,
         blank=True,
         on_delete=models.SET_NULL,
@@ -387,15 +437,21 @@ class Activity(models.Model):
         help_text=_("The user who recorded this activity, if known."),
     )
     planned_for = models.DateTimeField(
+        _("Planned for"),
         null=True,
         blank=True,
         help_text=_("Planned start time."),
     )
     occurred_at = models.DateTimeField(
-        null=True, blank=True, help_text=_("Use when the time is known.")
+        _("Occurred at"),
+        null=True,
+        blank=True,
+        help_text=_("Use when the time is known."),
     )
-    recorded_at = models.DateTimeField(default=timezone.now, editable=False)
-    notes = models.TextField(blank=True)
+    recorded_at = models.DateTimeField(
+        _("Recorded at"), default=timezone.now, editable=False
+    )
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Activity")
@@ -460,18 +516,25 @@ class ActivityMeasurement(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     activity = models.ForeignKey(
-        Activity, on_delete=models.CASCADE, related_name="measurements"
+        Activity,
+        verbose_name=_("Activity"),
+        on_delete=models.CASCADE,
+        related_name="measurements",
     )
-    name = models.CharField(max_length=100)
+    name = models.CharField(_("Name"), max_length=100)
     quantity = models.DecimalField(
+        _("Quantity"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         validators=[MinValueValidator(Decimal("0"))],
     )
     unit = models.ForeignKey(
-        Unit, on_delete=models.PROTECT, related_name="activity_measurements"
+        Unit,
+        verbose_name=_("Unit"),
+        on_delete=models.PROTECT,
+        related_name="activity_measurements",
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Activity measurement")
@@ -495,13 +558,20 @@ class ActivityMaterial(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     activity = models.ForeignKey(
-        Activity, on_delete=models.CASCADE, related_name="materials"
+        Activity,
+        verbose_name=_("Activity"),
+        on_delete=models.CASCADE,
+        related_name="materials",
     )
     material = models.ForeignKey(
-        Material, on_delete=models.PROTECT, related_name="step_observations"
+        Material,
+        verbose_name=_("Material"),
+        on_delete=models.PROTECT,
+        related_name="step_observations",
     )
-    role = models.CharField(max_length=16, choices=Role)
+    role = models.CharField(_("Role"), max_length=16, choices=Role)
     quantity = models.DecimalField(
+        _("Quantity"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         null=True,
@@ -510,6 +580,7 @@ class ActivityMaterial(models.Model):
     )
     unit = models.ForeignKey(
         Unit,
+        verbose_name=_("Unit"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -517,13 +588,14 @@ class ActivityMaterial(models.Model):
     )
     inventory_line = models.ForeignKey(
         "InventoryTransactionLine",
+        verbose_name=_("Inventory line"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="material_observations",
         help_text=_("Optional posted inventory line for this material and activity."),
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Activity material")
@@ -576,24 +648,38 @@ class Feedback(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     project = models.ForeignKey(
-        Project, null=True, blank=True, on_delete=models.CASCADE, related_name="feedback"
+        Project,
+        verbose_name=_("Project"),
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="feedback",
     )
     activity = models.ForeignKey(
-        Activity, null=True, blank=True, on_delete=models.CASCADE, related_name="feedback"
+        Activity,
+        verbose_name=_("Activity"),
+        null=True,
+        blank=True,
+        on_delete=models.CASCADE,
+        related_name="feedback",
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
     recorded_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
+        verbose_name=_("Recorded by"),
         null=True,
         blank=True,
         on_delete=models.SET_NULL,
         related_name="craft_feedback",
         help_text=_("The user who recorded this feedback, if known."),
     )
-    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    created_at = models.DateTimeField(
+        _("Created at"), default=timezone.now, editable=False
+    )
 
     class Meta:
-        verbose_name_plural = _("Feedback")
+        verbose_name = _("Feedback")
+        verbose_name_plural = pgettext_lazy("plural", "Feedback")
         ordering = ("-created_at", "-id")
         constraints = (
             models.CheckConstraint(
@@ -617,13 +703,20 @@ class FeedbackMedia(models.Model):
     """
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
-    feedback = models.ForeignKey(Feedback, on_delete=models.CASCADE, related_name="media")
-    content_type = models.CharField(max_length=100, blank=True, editable=False)
-    file = models.FileField(upload_to="feedback/%Y/%m/")
+    feedback = models.ForeignKey(
+        Feedback,
+        verbose_name=_("Feedback"),
+        on_delete=models.CASCADE,
+        related_name="media",
+    )
+    content_type = models.CharField(
+        _("Content type"), max_length=100, blank=True, editable=False
+    )
+    file = models.FileField(_("File"), upload_to="feedback/%Y/%m/")
 
     class Meta:
         verbose_name = _("Feedback media")
-        verbose_name_plural = _("Feedback media")
+        verbose_name_plural = pgettext_lazy("plural", "Feedback media")
         ordering = ("id",)
 
     def __str__(self) -> str:

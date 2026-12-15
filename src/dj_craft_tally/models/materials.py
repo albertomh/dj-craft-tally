@@ -82,14 +82,24 @@ class Material(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="materials"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="materials",
     )
-    brand = models.CharField(max_length=100, blank=True)
-    name = models.CharField(max_length=200)
-    kind = models.CharField(max_length=32, choices=Kind, default=Kind.INPUT)
-    unit = models.ForeignKey("Unit", on_delete=models.PROTECT, related_name="materials")
-    description = models.TextField(blank=True)
-    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    brand = models.CharField(_("Brand"), max_length=100, blank=True)
+    name = models.CharField(_("Name"), max_length=200)
+    kind = models.CharField(_("Type"), max_length=32, choices=Kind, default=Kind.INPUT)
+    unit = models.ForeignKey(
+        "Unit",
+        verbose_name=_("Stock unit"),
+        on_delete=models.PROTECT,
+        related_name="materials",
+    )
+    description = models.TextField(_("Description"), blank=True)
+    created_at = models.DateTimeField(
+        _("Created at"), default=timezone.now, editable=False
+    )
 
     class Meta:
         verbose_name = _("Material")
@@ -203,17 +213,23 @@ class MaterialLot(models.Model):
     objects = MaterialLotQuerySet.as_manager()  # ty: ignore[missing-argument]
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
-    material = models.ForeignKey(Material, on_delete=models.PROTECT, related_name="lots")
-    reference = models.CharField(max_length=200, blank=True)
-    supplier = models.CharField(max_length=200, blank=True)
-    package_count = models.PositiveIntegerField(default=1)
+    material = models.ForeignKey(
+        Material,
+        verbose_name=_("Material"),
+        on_delete=models.PROTECT,
+        related_name="lots",
+    )
+    reference = models.CharField(_("Reference"), max_length=200, blank=True)
+    supplier = models.CharField(_("Supplier"), max_length=200, blank=True)
+    package_count = models.PositiveIntegerField(_("Number of packages"), default=1)
     quantity_per_package = models.DecimalField(
+        _("Quantity per package"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         validators=[MinValueValidator(Decimal("0.000001"))],
     )
-    received_at = models.DateTimeField(null=True, blank=True)
-    notes = models.TextField(blank=True)
+    received_at = models.DateTimeField(_("Received at"), null=True, blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Material lot")
@@ -299,13 +315,20 @@ class EquipmentMaterial(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     equipment = models.ForeignKey(
-        Equipment, on_delete=models.CASCADE, related_name="material_associations"
+        Equipment,
+        verbose_name=_("Equipment"),
+        on_delete=models.CASCADE,
+        related_name="material_associations",
     )
     material = models.ForeignKey(
-        Material, on_delete=models.PROTECT, related_name="equipment_associations"
+        Material,
+        verbose_name=_("Material"),
+        on_delete=models.PROTECT,
+        related_name="equipment_associations",
     )
-    role = models.CharField(max_length=16, choices=Role, default=Role.INPUT)
+    role = models.CharField(_("Role"), max_length=16, choices=Role, default=Role.INPUT)
     reserve_quantity = models.DecimalField(
+        _("Reorder threshold"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         default=Decimal("0"),
@@ -374,21 +397,30 @@ class Blueprint(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="blueprints"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="blueprints",
     )
-    name = models.CharField(max_length=200)
-    output_name = models.CharField(max_length=200)
+    name = models.CharField(_("Name"), max_length=200)
+    output_name = models.CharField(_("Output name"), max_length=200)
     output_quantity = models.DecimalField(
+        _("Output quantity"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         default=Decimal("1"),
         validators=[MinValueValidator(0)],
     )
     output_unit = models.ForeignKey(
-        "Unit", on_delete=models.PROTECT, related_name="blueprint_outputs"
+        "Unit",
+        verbose_name=_("Output unit"),
+        on_delete=models.PROTECT,
+        related_name="blueprint_outputs",
     )
-    description = models.TextField(blank=True)
-    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    description = models.TextField(_("Description"), blank=True)
+    created_at = models.DateTimeField(
+        _("Created at"), default=timezone.now, editable=False
+    )
 
     class Meta:
         verbose_name = _("Blueprint")
@@ -498,18 +530,25 @@ class BlueprintMaterialRequirement(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     blueprint = models.ForeignKey(
-        Blueprint, on_delete=models.CASCADE, related_name="requirements"
+        Blueprint,
+        verbose_name=_("Blueprint"),
+        on_delete=models.CASCADE,
+        related_name="requirements",
     )
     material = models.ForeignKey(
-        Material, on_delete=models.PROTECT, related_name="blueprint_requirements"
+        Material,
+        verbose_name=_("Material"),
+        on_delete=models.PROTECT,
+        related_name="blueprint_requirements",
     )
     quantity = models.DecimalField(
+        _("Quantity"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         help_text=_("Quantity in the material's stock unit."),
         validators=[MinValueValidator(Decimal("0.000001"))],
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Blueprint material requirement")
