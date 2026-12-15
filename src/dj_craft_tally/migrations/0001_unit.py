@@ -270,4 +270,78 @@ class Migration(migrations.Migration):
             },
         ),
         migrations.RunPython(add_initial_units, migrations.RunPython.noop),
+        migrations.AlterField(
+            model_name="unit",
+            name="base_unit",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="Unit in which the conversion scale is expressed, if known.",
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="derived_units",
+                to="crafttally.unit",
+                verbose_name="Base unit",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="unit",
+            name="code",
+            field=models.CharField(
+                help_text="A stable identifier, such as g, mL, or item.",
+                max_length=32,
+                unique=True,
+                verbose_name="Code",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="unit",
+            name="dimension",
+            field=models.CharField(
+                choices=[
+                    ("count", "Count"),
+                    ("mass", "Mass"),
+                    ("volume", "Volume"),
+                    ("length", "Length"),
+                    ("area", "Area"),
+                    ("time", "Time"),
+                ],
+                max_length=16,
+                verbose_name="Dimension",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="unit",
+            name="display_decimal_places",
+            field=models.PositiveSmallIntegerField(
+                default=2,
+                help_text="Decimal places used when displaying quantities in this unit.",
+                validators=[django.core.validators.MaxValueValidator(6)],
+                verbose_name="Decimal places",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="unit",
+            name="name",
+            field=models.CharField(max_length=100, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="unit",
+            name="scale_to_base",
+            field=models.DecimalField(
+                decimal_places=6,
+                default=Decimal("1"),
+                help_text="How many base units this unit represents within its dimension.",
+                max_digits=15,
+                validators=[
+                    django.core.validators.MinValueValidator(Decimal("0.000001")),
+                    django.core.validators.MaxValueValidator(Decimal("999999999.999999")),
+                ],
+                verbose_name="Conversion factor",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="unit",
+            name="symbol",
+            field=models.CharField(max_length=16, verbose_name="Symbol"),
+        ),
     ]

@@ -21,9 +21,11 @@ class Workshop(models.Model):
     """A shared workshop that owns inventory, equipment, and projects."""
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
-    name = models.CharField(max_length=200)
-    description = models.TextField(blank=True)
-    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    name = models.CharField(_("Name"), max_length=200)
+    description = models.TextField(_("Description"), blank=True)
+    created_at = models.DateTimeField(
+        _("Created at"), default=timezone.now, editable=False
+    )
 
     class Meta:
         verbose_name = _("Workshop")
@@ -43,15 +45,21 @@ class WorkshopMembership(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.CASCADE, related_name="memberships"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.CASCADE,
+        related_name="memberships",
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
+        verbose_name=_("User"),
         on_delete=models.CASCADE,
         related_name="crafttally_workshop_memberships",
     )
-    role = models.CharField(max_length=16, choices=Role, default=Role.MEMBER)
-    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    role = models.CharField(_("Role"), max_length=16, choices=Role, default=Role.MEMBER)
+    created_at = models.DateTimeField(
+        _("Created at"), default=timezone.now, editable=False
+    )
 
     class Meta:
         verbose_name = _("Workshop membership")
@@ -65,7 +73,10 @@ class WorkshopMembership(models.Model):
         )
 
     def __str__(self) -> str:
-        return f"{self.user} in {self.workshop}"
+        return _("%(user)s in %(workshop)s") % {
+            "user": self.user,
+            "workshop": self.workshop,
+        }
 
 
 class Unit(models.Model):
@@ -86,15 +97,17 @@ class Unit(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     code = models.CharField(
+        _("Code"),
         max_length=32,
         unique=True,
         help_text=_("A stable identifier, such as g, mL, or item."),
     )
-    name = models.CharField(max_length=100)
-    symbol = models.CharField(max_length=16)
-    dimension = models.CharField(max_length=16, choices=Dimension)
+    name = models.CharField(_("Name"), max_length=100)
+    symbol = models.CharField(_("Symbol"), max_length=16)
+    dimension = models.CharField(_("Dimension"), max_length=16, choices=Dimension)
     base_unit = models.ForeignKey(
         "self",
+        verbose_name=_("Base unit"),
         on_delete=models.PROTECT,
         related_name="derived_units",
         null=True,
@@ -102,11 +115,13 @@ class Unit(models.Model):
         help_text=_("Unit in which the conversion scale is expressed, if known."),
     )
     display_decimal_places = models.PositiveSmallIntegerField(
+        _("Decimal places"),
         default=2,
         validators=[MaxValueValidator(QUANTITY_DECIMAL_PLACES)],
         help_text=_("Decimal places used when displaying quantities in this unit."),
     )
     scale_to_base = models.DecimalField(
+        _("Conversion factor"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         default=Decimal("1"),
@@ -170,14 +185,18 @@ class Currency(models.Model):
         PREFIX = "prefix", _("Prefix")
         SUFFIX = "suffix", _("Suffix")
 
-    code = models.CharField(primary_key=True, max_length=3)
-    name = models.CharField(max_length=100)
-    symbol = models.CharField(max_length=10)
+    code = models.CharField(_("Code"), primary_key=True, max_length=3)
+    name = models.CharField(_("Name"), max_length=100)
+    symbol = models.CharField(_("Symbol"), max_length=10)
     symbol_position = models.CharField(
-        max_length=6, choices=SymbolPosition.choices, default=SymbolPosition.PREFIX
+        _("Symbol position"),
+        max_length=6,
+        choices=SymbolPosition.choices,
+        default=SymbolPosition.PREFIX,
     )
 
     class Meta:
+        verbose_name = _("Currency")
         verbose_name_plural = _("Currencies")
         db_table = "crafttally_currency"
         ordering = ("code",)

@@ -46,14 +46,20 @@ class InventoryTransaction(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     workshop = models.ForeignKey(
-        Workshop, on_delete=models.PROTECT, related_name="inventory_transactions"
+        Workshop,
+        verbose_name=_("Workshop"),
+        on_delete=models.PROTECT,
+        related_name="inventory_transactions",
     )
-    kind = models.CharField(max_length=16, choices=Kind)
-    occurred_at = models.DateTimeField()
-    recorded_at = models.DateTimeField(default=timezone.now, editable=False)
-    posted = models.BooleanField(default=False, editable=False)
+    kind = models.CharField(_("Type"), max_length=16, choices=Kind)
+    occurred_at = models.DateTimeField(_("Occurred at"))
+    recorded_at = models.DateTimeField(
+        _("Recorded at"), default=timezone.now, editable=False
+    )
+    posted = models.BooleanField(_("Posted"), default=False, editable=False)
     project = models.ForeignKey(
         "Project",
+        verbose_name=_("Project"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
@@ -61,13 +67,14 @@ class InventoryTransaction(models.Model):
     )
     activity = models.ForeignKey(
         "Activity",
+        verbose_name=_("Activity"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="inventory_transactions",
     )
-    reference = models.CharField(max_length=200, blank=True)
-    notes = models.TextField(blank=True)
+    reference = models.CharField(_("Reference"), max_length=200, blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Inventory transaction")
@@ -152,24 +159,32 @@ class InventoryTransactionLine(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     transaction = models.ForeignKey(
-        InventoryTransaction, on_delete=models.CASCADE, related_name="lines"
+        InventoryTransaction,
+        verbose_name=_("Transaction"),
+        on_delete=models.CASCADE,
+        related_name="lines",
     )
     material = models.ForeignKey(
-        "Material", on_delete=models.PROTECT, related_name="inventory_lines"
+        "Material",
+        verbose_name=_("Material"),
+        on_delete=models.PROTECT,
+        related_name="inventory_lines",
     )
     material_lot = models.ForeignKey(
         "MaterialLot",
+        verbose_name=_("Material lot"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="inventory_lines",
     )
     quantity = models.DecimalField(
+        _("Quantity"),
         max_digits=QUANTITY_MAX_DIGITS,
         decimal_places=QUANTITY_DECIMAL_PLACES,
         help_text=_("Quantity in the material's stock unit."),
     )
-    notes = models.TextField(blank=True)
+    notes = models.TextField(_("Notes"), blank=True)
 
     class Meta:
         verbose_name = _("Inventory transaction line")

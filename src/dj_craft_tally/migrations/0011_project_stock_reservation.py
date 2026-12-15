@@ -117,4 +117,78 @@ class Migration(migrations.Migration):
                 name="unique_schedule_reservation_material",
             ),
         ),
+        migrations.AlterField(
+            model_name="projectschedule",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="projectschedule",
+            name="project",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="schedule_entries",
+                to="crafttally.project",
+                verbose_name="Project",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectschedule",
+            name="starts_at",
+            field=models.DateTimeField(
+                help_text="When work is planned to begin.", verbose_name="Starts at"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectschedule",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("scheduled", "Scheduled"),
+                    ("complete", "Complete"),
+                    ("cancelled", "Cancelled"),
+                ],
+                default="scheduled",
+                max_length=16,
+                verbose_name="Status",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstockreservation",
+            name="material",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="project_stock_reservations",
+                to="crafttally.material",
+                verbose_name="Material",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstockreservation",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="projectstockreservation",
+            name="quantity",
+            field=models.DecimalField(
+                decimal_places=6,
+                help_text="Quantity in the material's stock unit.",
+                max_digits=15,
+                validators=[
+                    django.core.validators.MinValueValidator(Decimal("0.000001"))
+                ],
+                verbose_name="Quantity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstockreservation",
+            name="schedule_entry",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="stock_reservations",
+                to="crafttally.projectschedule",
+                verbose_name="Schedule entry",
+            ),
+        ),
     ]

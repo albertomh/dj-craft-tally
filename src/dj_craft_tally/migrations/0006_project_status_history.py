@@ -146,4 +146,128 @@ class Migration(migrations.Migration):
                 ],
             },
         ),
+        migrations.AlterField(
+            model_name="project",
+            name="blueprint",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="projects",
+                to="crafttally.blueprint",
+                verbose_name="Blueprint",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="project",
+            name="completed_at",
+            field=models.DateTimeField(
+                blank=True, null=True, verbose_name="Completed at"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="project",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Created at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="project",
+            name="description",
+            field=models.TextField(blank=True, verbose_name="Description"),
+        ),
+        migrations.AlterField(
+            model_name="project",
+            name="name",
+            field=models.CharField(max_length=200, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="project",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("planned", "Planned"),
+                    ("active", "Active"),
+                    ("stalled", "Stalled"),
+                    ("complete", "Complete"),
+                    ("abandoned", "Abandoned"),
+                ],
+                default="planned",
+                max_length=16,
+                verbose_name="Status",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="project",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="projects",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstatuschange",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="projectstatuschange",
+            name="occurred_at",
+            field=models.DateTimeField(verbose_name="Occurred at"),
+        ),
+        migrations.AlterField(
+            model_name="projectstatuschange",
+            name="previous_status",
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ("planned", "Planned"),
+                    ("active", "Active"),
+                    ("stalled", "Stalled"),
+                    ("complete", "Complete"),
+                    ("abandoned", "Abandoned"),
+                ],
+                max_length=16,
+                verbose_name="Previous status",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstatuschange",
+            name="project",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="status_changes",
+                to="crafttally.project",
+                verbose_name="Project",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstatuschange",
+            name="recorded_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Recorded at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="projectstatuschange",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("planned", "Planned"),
+                    ("active", "Active"),
+                    ("stalled", "Stalled"),
+                    ("complete", "Complete"),
+                    ("abandoned", "Abandoned"),
+                ],
+                max_length=16,
+                verbose_name="Status",
+            ),
+        ),
     ]

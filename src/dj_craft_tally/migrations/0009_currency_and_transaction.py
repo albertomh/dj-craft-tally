@@ -154,4 +154,181 @@ class Migration(migrations.Migration):
                 to="crafttally.currencytransaction",
             ),
         ),
+        migrations.AlterModelOptions(
+            name="currency",
+            options={
+                "ordering": ("code",),
+                "verbose_name": "Currency",
+                "verbose_name_plural": "Currencies",
+            },
+        ),
+        migrations.AlterModelOptions(
+            name="currencytransaction",
+            options={
+                "ordering": ("-created_at", "description"),
+                "verbose_name": "Financial transaction",
+                "verbose_name_plural": "Financial transactions",
+            },
+        ),
+        migrations.AlterField(
+            model_name="currency",
+            name="code",
+            field=models.CharField(
+                max_length=3, primary_key=True, serialize=False, verbose_name="Code"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currency",
+            name="name",
+            field=models.CharField(max_length=100, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="currency",
+            name="symbol",
+            field=models.CharField(max_length=10, verbose_name="Symbol"),
+        ),
+        migrations.AlterField(
+            model_name="currency",
+            name="symbol_position",
+            field=models.CharField(
+                choices=[("prefix", "Prefix"), ("suffix", "Suffix")],
+                default="prefix",
+                max_length=6,
+                verbose_name="Symbol position",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="amount",
+            field=models.DecimalField(
+                decimal_places=6,
+                help_text="Negative for expenses, positive for income.",
+                max_digits=15,
+                verbose_name="Amount",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="category",
+            field=models.CharField(
+                blank=True,
+                help_text="Optional category or account path, such as workshop:tools.",
+                max_length=255,
+                verbose_name="Category",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now, verbose_name="Created at"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="currency",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="transactions",
+                to="crafttally.currency",
+                verbose_name="Currency",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="description",
+            field=models.CharField(max_length=500, verbose_name="Description"),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="equipment",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="transactions",
+                to="crafttally.equipment",
+                verbose_name="Equipment",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="material_lot",
+            field=models.OneToOneField(
+                blank=True,
+                help_text="The whole transaction is the cost of this lot; income cannot be linked.",
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="transaction",
+                to="crafttally.materiallot",
+                verbose_name="Material lot",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="merchant",
+            field=models.CharField(blank=True, max_length=255, verbose_name="Merchant"),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="order_reference",
+            field=models.CharField(
+                blank=True, max_length=255, verbose_name="Order reference"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="payment_account",
+            field=models.CharField(
+                blank=True,
+                help_text="Optional payment account or other source of funds.",
+                max_length=255,
+                verbose_name="Payment account",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="project",
+            field=models.ForeignKey(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="transactions",
+                to="crafttally.project",
+                verbose_name="Project",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="url",
+            field=models.URLField(blank=True, max_length=1000, verbose_name="URL"),
+        ),
+        migrations.AlterField(
+            model_name="currencytransaction",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="transactions",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="activity",
+            name="cost",
+            field=models.ForeignKey(
+                blank=True,
+                help_text="The cost associated with this activity.",
+                null=True,
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="activities",
+                to="crafttally.currencytransaction",
+                verbose_name="Cost",
+            ),
+        ),
     ]

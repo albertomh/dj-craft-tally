@@ -125,4 +125,111 @@ class Migration(migrations.Migration):
                 fields=("material", "reference"), name="unique_material_lot_reference"
             ),
         ),
+        migrations.AlterField(
+            model_name="material",
+            name="brand",
+            field=models.CharField(blank=True, max_length=100, verbose_name="Brand"),
+        ),
+        migrations.AlterField(
+            model_name="material",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Created at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="material",
+            name="description",
+            field=models.TextField(blank=True, verbose_name="Description"),
+        ),
+        migrations.AlterField(
+            model_name="material",
+            name="kind",
+            field=models.CharField(
+                choices=[
+                    ("input", "Input"),
+                    ("output", "Output"),
+                    ("intermediate", "Intermediate"),
+                ],
+                default="input",
+                max_length=32,
+                verbose_name="Type",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="material",
+            name="name",
+            field=models.CharField(max_length=200, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="material",
+            name="unit",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="materials",
+                to="crafttally.unit",
+                verbose_name="Stock unit",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="material",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="materials",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="material",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="lots",
+                to="crafttally.material",
+                verbose_name="Material",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="package_count",
+            field=models.PositiveIntegerField(
+                default=1, verbose_name="Number of packages"
+            ),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="quantity_per_package",
+            field=models.DecimalField(
+                decimal_places=6,
+                max_digits=15,
+                validators=[
+                    django.core.validators.MinValueValidator(Decimal("0.000001"))
+                ],
+                verbose_name="Quantity per package",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="received_at",
+            field=models.DateTimeField(blank=True, null=True, verbose_name="Received at"),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="reference",
+            field=models.CharField(blank=True, max_length=200, verbose_name="Reference"),
+        ),
+        migrations.AlterField(
+            model_name="materiallot",
+            name="supplier",
+            field=models.CharField(blank=True, max_length=200, verbose_name="Supplier"),
+        ),
     ]

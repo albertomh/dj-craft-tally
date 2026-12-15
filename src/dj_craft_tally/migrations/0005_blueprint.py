@@ -128,4 +128,97 @@ class Migration(migrations.Migration):
                 name="unique_blueprint_material_requirement",
             ),
         ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="created_at",
+            field=models.DateTimeField(
+                default=django.utils.timezone.now,
+                editable=False,
+                verbose_name="Created at",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="description",
+            field=models.TextField(blank=True, verbose_name="Description"),
+        ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="name",
+            field=models.CharField(max_length=200, verbose_name="Name"),
+        ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="output_name",
+            field=models.CharField(max_length=200, verbose_name="Output name"),
+        ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="output_quantity",
+            field=models.DecimalField(
+                decimal_places=6,
+                default=Decimal("1"),
+                max_digits=15,
+                validators=[django.core.validators.MinValueValidator(0)],
+                verbose_name="Output quantity",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="output_unit",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="blueprint_outputs",
+                to="crafttally.unit",
+                verbose_name="Output unit",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="blueprint",
+            name="workshop",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="blueprints",
+                to="crafttally.workshop",
+                verbose_name="Workshop",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="blueprintmaterialrequirement",
+            name="blueprint",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="requirements",
+                to="crafttally.blueprint",
+                verbose_name="Blueprint",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="blueprintmaterialrequirement",
+            name="material",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.PROTECT,
+                related_name="blueprint_requirements",
+                to="crafttally.material",
+                verbose_name="Material",
+            ),
+        ),
+        migrations.AlterField(
+            model_name="blueprintmaterialrequirement",
+            name="notes",
+            field=models.TextField(blank=True, verbose_name="Notes"),
+        ),
+        migrations.AlterField(
+            model_name="blueprintmaterialrequirement",
+            name="quantity",
+            field=models.DecimalField(
+                decimal_places=6,
+                help_text="Quantity in the material's stock unit.",
+                max_digits=15,
+                validators=[
+                    django.core.validators.MinValueValidator(Decimal("0.000001"))
+                ],
+                verbose_name="Quantity",
+            ),
+        ),
     ]
