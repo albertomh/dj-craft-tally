@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.11.0](https://github.com/albertomh/dj-craft-tally/compare/0.10.0...0.11.0) (2026-12-15)
+
+
+### Features
+
+* **i18n:** Translate admin labels (es_ES, fr_FR) ([#137](https://github.com/albertomh/dj-craft-tally/issues/137)) ([fa2a5df](https://github.com/albertomh/dj-craft-tally/commit/fa2a5df5fbc163c4054426b90c804fed811546ed))
+
+
+### Bug Fixes
+
+* Include prior year expenses in the weekly report ([#134](https://github.com/albertomh/dj-craft-tally/issues/134)) ([9fbcfa5](https://github.com/albertomh/dj-craft-tally/commit/9fbcfa52dafeba0915e375dbd38f50a710cbfc59))
+* Protect stock units used by reservations and equipment ([#133](https://github.com/albertomh/dj-craft-tally/issues/133)) ([06789ac](https://github.com/albertomh/dj-craft-tally/commit/06789ac0e6dd52f5ff71f882953f6d92c5f2570e))
+* Record project status only when persisted ([#132](https://github.com/albertomh/dj-craft-tally/issues/132)) ([fbf3032](https://github.com/albertomh/dj-craft-tally/commit/fbf30323aca618be57843709df73cf5eb0be8300))
+* Require change permission to post inventory in admin ([#131](https://github.com/albertomh/dj-craft-tally/issues/131)) ([fe10d35](https://github.com/albertomh/dj-craft-tally/commit/fe10d355db4901008a7105b6cab840fac487b67d))
+
 ## [0.10.0](https://github.com/albertomh/dj-craft-tally/compare/0.9.0...0.10.0) (2026-12-14)
 
 
