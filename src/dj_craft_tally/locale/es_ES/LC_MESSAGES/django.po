@@ -107,13 +107,9 @@ msgstr "Intermediario"
 msgid "Materials"
 msgstr "Materiales"
 
-#: models.py:160
-msgid ""
-"The stock unit cannot change after this material has been used in inventory, "
-"lots, or blueprints."
-msgstr ""
-"La unidad de stock no se puede cambiar después de que este material se haya "
-"utilizado en el inventario, lotes o planos."
+#: models/materials.py:151
+msgid "The stock unit cannot change while quantities depend on it."
+msgstr "No se puede cambiar la unidad de stock mientras haya cantidades que dependan de ella."
 
 #: models.py:185 models.py:289
 msgid "A lot's material and received quantity cannot be changed."

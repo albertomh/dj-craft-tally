@@ -135,28 +135,32 @@ class Material(models.Model):
         """Return a formatted quantity string with unit code."""
         return format_quantity(self.stock_balance(), self.unit, include_unit_code=True)
 
-    def save(self, *args, **kwargs) -> None:
-        unit_is_being_saved = kwargs.get("update_fields") is None or bool(
-            {"unit", "unit_id"}.intersection(kwargs["update_fields"])
+    def _validate_stock_unit(self) -> None:
+        if self._state.adding:
+            return
+        previous_unit_id = (
+            type(self).objects.values_list("unit_id", flat=True).get(pk=self.pk)
         )
-        if not self._state.adding and unit_is_being_saved:
-            previous_unit_id = (
-                type(self).objects.values_list("unit_id", flat=True).get(pk=self.pk)
+        if previous_unit_id != self.unit_id and (
+            self.lots.exists()
+            or self.blueprint_requirements.exists()
+            or self.inventory_lines.exists()
+            or self.project_stock_reservations.exists()
+            or self.equipment_associations.exists()
+        ):
+            raise ValidationError(
+                {"unit": _("The stock unit cannot change while quantities depend on it.")}
             )
-            has_quantity_references = (
-                self.lots.exists()
-                or self.blueprint_requirements.exists()
-                or self.inventory_lines.exists()
-            )
-            if previous_unit_id != self.unit_id and has_quantity_references:
-                raise ValidationError(
-                    {
-                        "unit": _(
-                            "The stock unit cannot change after this material has been "
-                            "used in inventory, lots, or blueprints."
-                        )
-                    }
-                )
+
+    def clean(self) -> None:
+        super().clean()
+        self._validate_stock_unit()
+
+    def save(self, *args, **kwargs) -> None:
+        if kwargs.get("update_fields") is None or {"unit", "unit_id"}.intersection(
+            kwargs["update_fields"]
+        ):
+            self._validate_stock_unit()
         super().save(*args, **kwargs)
 
 
