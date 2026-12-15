@@ -69,3 +69,28 @@ def test_expenditure_periods_ignore_unpriced_and_zero_value_lots(material: Mater
 
     periods = expenditure_periods(as_of=date(2026, 11, 16))
     assert all(not period["totals"] for period in periods)
+
+
+@pytest.mark.django_db
+def test_last_week_crosses_year_boundary_without_inflating_other_periods(material):
+    gbp = Currency.objects.get(code="GBP")
+    for day, amount in [
+        ("2025-12-25", "1"),
+        ("2025-12-26", "2"),
+        ("2026-01-02", "4"),
+        ("2026-01-03", "8"),
+    ]:
+        create_priced_lot(
+            material=material,
+            quantity_per_package=1,
+            received_at=f"{day}T00:00Z",
+            purchase_amount=Decimal(amount),
+            purchase_currency=gbp,
+        )
+
+    periods = expenditure_periods(as_of=date(2026, 1, 2))
+    assert {period["key"]: period["totals"] for period in periods} == {
+        "last_week": {"GBP": Decimal("6")},
+        "quarter": {"GBP": Decimal("4")},
+        "ytd": {"GBP": Decimal("4")},
+    }

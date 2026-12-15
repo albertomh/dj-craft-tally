@@ -68,7 +68,7 @@ def consumable_forecast(
     months: int = 3,
     as_of: datetime | None = None,
 ) -> ConsumableForecast:
-    """Forecast when an equipment material reaches its configured reserve.
+    """Forecast when available stock of an equipment material reaches zero.
 
     Consumption is calculated from negative, posted ``consume`` ledger lines
     linked to activities performed with the associated equipment. ``months``
@@ -142,10 +142,10 @@ def expenditure_periods(*, as_of: date | None = None) -> list[TotalForPeriod]:
         "quarter": {},
         "ytd": {},
     }
-    start_of_year = datetime.combine(ytd_start, time.min, tzinfo=UTC)
+    report_start = datetime.combine(min(ytd_start, last_week_start), time.min, tzinfo=UTC)
     end_of_today = datetime.combine(today + timedelta(days=1), time.min, tzinfo=UTC)
     for transaction in CurrencyTransaction.objects.filter(
-        created_at__gte=start_of_year, created_at__lt=end_of_today, amount__lt=0
+        created_at__gte=report_start, created_at__lt=end_of_today, amount__lt=0
     ):
         for period, start in (
             ("last_week", last_week_start),
