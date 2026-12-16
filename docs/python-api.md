@@ -94,9 +94,8 @@ any required access isolation.
 
 ## Read stock for a list
 
-After the first tagged release containing `stock_balances`, update the host's dependency
-and lockfile to that tag. Apply the host's access rules before passing saved materials
-from one database to the service.
+Apply the host's access rules to select the materials the user can see. Pass those
+saved materials from a single database to `stock_balances()`.
 
 ```python
 from dj_craft_tally.services import stock_balances
