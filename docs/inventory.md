@@ -30,3 +30,7 @@ determines its effect. Convert quantities to the stock unit before entry.
 A material's on-hand balance is the sum of its posted lines. Scheduled reservations reduce
 available stock, but do not change the ledger. See
 [scheduling](projects.md#schedule-work-and-reserve-stock).
+
+Posting checks that the transaction and its lines belong to the same workshop.
+If the check fails, the draft stays editable and stock balances stay unchanged.
+Bulk writes, raw SQL and fixture loads can bypass model validation.

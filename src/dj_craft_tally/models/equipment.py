@@ -2,6 +2,7 @@
 
 from decimal import Decimal
 
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
@@ -57,3 +58,19 @@ class Equipment(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    def clean(self):
+        super().clean()
+        if (
+            not self._state.adding
+            and self.material_associations.exclude(
+                material__workshop_id=self.workshop_id
+            ).exists()
+        ):
+            raise ValidationError(
+                {"workshop": _("Linked materials must belong to this workshop.")}
+            )
+
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)

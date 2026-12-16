@@ -145,12 +145,23 @@ class Material(models.Model):
         """Return a formatted quantity string with unit code."""
         return format_quantity(self.stock_balance(), self.unit, include_unit_code=True)
 
-    def _validate_stock_unit(self) -> None:
+    def _validate_stock_fields(self) -> None:
         if self._state.adding:
             return
-        previous_unit_id = (
-            type(self).objects.values_list("unit_id", flat=True).get(pk=self.pk)
+        previous_unit_id, workshop_id = (
+            type(self).objects.values_list("unit_id", "workshop_id").get(pk=self.pk)
         )
+        if workshop_id != self.workshop_id and (
+            self.lots.exists()
+            or self.blueprint_requirements.exists()
+            or self.inventory_lines.exists()
+            or self.project_stock_reservations.exists()
+            or self.equipment_associations.exists()
+            or self.step_observations.exists()
+        ):
+            raise ValidationError(
+                {"workshop": _("A material in use cannot change workshop.")}
+            )
         if previous_unit_id != self.unit_id and (
             self.lots.exists()
             or self.blueprint_requirements.exists()
@@ -164,13 +175,16 @@ class Material(models.Model):
 
     def clean(self) -> None:
         super().clean()
-        self._validate_stock_unit()
+        self._validate_stock_fields()
 
     def save(self, *args, **kwargs) -> None:
-        if kwargs.get("update_fields") is None or {"unit", "unit_id"}.intersection(
-            kwargs["update_fields"]
-        ):
-            self._validate_stock_unit()
+        if kwargs.get("update_fields") is None or {
+            "unit",
+            "unit_id",
+            "workshop",
+            "workshop_id",
+        }.intersection(kwargs["update_fields"]):
+            self._validate_stock_fields()
         super().save(*args, **kwargs)
 
 
@@ -350,29 +364,24 @@ class EquipmentMaterial(models.Model):
 
     def clean(self) -> None:
         super().clean()
-        if self.equipment_id and self.material_id:
-            equipment_workshop_id = (
-                Equipment.objects.filter(pk=self.equipment_id)
-                .values_list("workshop_id", flat=True)
-                .first()
+        if (
+            getattr(self, "equipment", None)
+            and self.material_id
+            and self.equipment.workshop_id != self.material.workshop_id
+        ):
+            raise ValidationError(
+                {
+                    "material": _(
+                        "Equipment and material must belong to the same workshop."
+                    )
+                }
             )
-            material_workshop_id = (
-                Material.objects.filter(pk=self.material_id)
-                .values_list("workshop_id", flat=True)
-                .first()
-            )
-            if (
-                equipment_workshop_id
-                and material_workshop_id
-                and equipment_workshop_id != material_workshop_id
-            ):
-                raise ValidationError(
-                    {
-                        "material": _(
-                            "Equipment and material must belong to the same workshop."
-                        )
-                    }
-                )
+
+    def save(self, *args, **kwargs):
+        self._state.fields_cache.pop("equipment", None)
+        self._state.fields_cache.pop("material", None)
+        self.full_clean()
+        super().save(*args, **kwargs)
 
     def __str__(self) -> str:
         return f"{self.equipment}: {self.material} ({self.get_role_display()})"
