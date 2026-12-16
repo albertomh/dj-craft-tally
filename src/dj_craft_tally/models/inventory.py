@@ -93,6 +93,11 @@ class InventoryTransaction(models.Model):
     def clean(self) -> None:
         super().clean()
         errors = {}
+        if (
+            not self._state.adding
+            and self.lines.exclude(material__workshop_id=self.workshop_id).exists()
+        ):
+            errors["workshop"] = _("All lines must belong to the transaction's workshop.")
         if self.project_id and self.project.workshop_id != self.workshop_id:
             errors["project"] = _(
                 "The project must belong to the transaction's workshop."
@@ -122,6 +127,8 @@ class InventoryTransaction(models.Model):
                     )
             if self.posted:
                 raise ValidationError(_("Use post() to post an inventory transaction."))
+            self._state.fields_cache.pop("project", None)
+            self._state.fields_cache.pop("activity", None)
             self.full_clean()
             super().save(*args, **kwargs)
 
@@ -142,10 +149,17 @@ class InventoryTransaction(models.Model):
             current = type(self).objects.using(using).select_for_update().get(pk=self.pk)
             if current.posted:
                 raise ValidationError(_("This inventory transaction is already posted."))
+            current.clean()
             if not current.lines.exists():
                 raise ValidationError(
                     _("An inventory transaction needs at least one line.")
                 )
+            if (
+                current.lines.filter(material_lot__isnull=False)
+                .exclude(material_lot__material_id=models.F("material_id"))
+                .exists()
+            ):
+                raise ValidationError(_("The lot must belong to the selected material."))
             models.QuerySet.update(
                 type(self).objects.using(using).filter(pk=self.pk), posted=True
             )
@@ -240,6 +254,10 @@ class InventoryTransactionLine(models.Model):
                 raise ValidationError(
                     _("Lines of posted inventory transactions cannot be changed.")
                 )
+            if self.transaction.workshop_id != parent.workshop_id:
+                self._state.fields_cache.pop("transaction", None)
+            self._state.fields_cache.pop("material", None)
+            self._state.fields_cache.pop("material_lot", None)
             self.full_clean()
             super().save(*args, **kwargs)
 

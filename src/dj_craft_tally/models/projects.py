@@ -100,10 +100,20 @@ class Project(models.Model):
             if (
                 original is not None
                 and original != self.workshop_id
-                and self.activities.exists()
+                and (
+                    self.activities.exists()
+                    or self.inventory_transactions.exists()
+                    or self.schedule_entries.filter(
+                        stock_reservations__isnull=False
+                    ).exists()
+                )
             ):
                 raise ValidationError(
-                    {"workshop": _("A project with activities cannot change workshop.")}
+                    {
+                        "workshop": _(
+                            "A project with dependent records cannot change workshop."
+                        )
+                    }
                 )
         if self.blueprint_id and self.blueprint.workshop_id != self.workshop_id:
             raise ValidationError(
@@ -223,7 +233,21 @@ class ProjectSchedule(models.Model):
     def __str__(self) -> str:
         return f"{self.project}: {self.starts_at:%Y-%m-%d %H:%M}"
 
+    def clean(self):
+        super().clean()
+        if (
+            not self._state.adding
+            and self.project_id
+            and self.stock_reservations.exclude(
+                material__workshop_id=self.project.workshop_id
+            ).exists()
+        ):
+            raise ValidationError(
+                {"project": _("Reservations must belong to the project's workshop.")}
+            )
+
     def save(self, *args, **kwargs) -> None:
+        self._state.fields_cache.pop("project", None)
         self.full_clean()
         super().save(*args, **kwargs)
 
@@ -273,7 +297,8 @@ class ProjectStockReservation(models.Model):
     def clean(self) -> None:
         super().clean()
         if (
-            self.schedule_entry_id
+            getattr(self, "schedule_entry", None)
+            and self.schedule_entry.project_id
             and self.material_id
             and self.schedule_entry.project.workshop_id != self.material.workshop_id
         ):
@@ -282,6 +307,8 @@ class ProjectStockReservation(models.Model):
             )
 
     def save(self, *args, **kwargs) -> None:
+        self._state.fields_cache.pop("schedule_entry", None)
+        self._state.fields_cache.pop("material", None)
         self.full_clean()
         super().save(*args, **kwargs)
 
@@ -465,6 +492,15 @@ class Activity(models.Model):
     def clean(self) -> None:
         super().clean()
         errors = {}
+        if not self._state.adding:
+            if self.inventory_transactions.exclude(workshop_id=self.workshop_id).exists():
+                errors["workshop"] = _("The workshop must match linked transactions.")
+            if (
+                self.inventory_transactions.filter(project__isnull=False)
+                .exclude(project_id=self.project_id)
+                .exists()
+            ):
+                errors["project"] = _("The project must match linked transactions.")
         if self.project_id and not self.workshop_id:
             self.workshop = self.project.workshop
         if not self.workshop_id:
