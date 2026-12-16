@@ -29,10 +29,10 @@ def stock_balances(materials: Iterable[Material]) -> dict[UUID, Decimal]:
     using = None
     for material in materials:
         if material._state.adding:
-            message = "Stock balances require saved materials."
+            message = _("Stock balances require saved materials.")
             raise ValueError(message)
         if using is not None and material._state.db != using:
-            message = "Stock balances require materials from one database."
+            message = _("Stock balances require materials from one database.")
             raise ValueError(message)
         using = material._state.db
         balances[material.pk] = Decimal(0)
