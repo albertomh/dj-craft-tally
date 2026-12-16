@@ -445,9 +445,12 @@ class Blueprint(models.Model):
         return self.name
 
     def available_runs(self) -> int | None:
-        requirements = self.requirements.select_related("material")
+        from dj_craft_tally.services import stock_balances  # noqa: PLC0415
+
+        requirements = list(self.requirements.select_related("material"))
+        balances = stock_balances(req.material for req in requirements)
         capacities = [
-            max(0, int(requirement.material.stock_balance() // requirement.quantity))
+            max(0, int(balances[requirement.material_id] // requirement.quantity))
             for requirement in requirements
         ]
         return min(capacities) if capacities else None

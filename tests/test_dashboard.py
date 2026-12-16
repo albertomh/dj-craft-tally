@@ -5,7 +5,9 @@ from decimal import Decimal
 
 import pytest
 from django.contrib.auth import get_user_model
+from django.db import connection
 from django.test import RequestFactory, override_settings
+from django.test.utils import CaptureQueriesContext
 from django.utils.translation import override
 
 from dj_craft_tally.models import (
@@ -207,3 +209,54 @@ def test_dashboard_expenditure_cards_show_dashes_when_no_purchases(
         for card in (last_week, quarter, year)
     )
     assert "No purchases recorded yet." not in content
+
+
+def test_dashboard_limits_costing_before_loading_details(
+    dashboard_site, dashboard_request, workshop, item, material
+):
+    def add_blueprints(start, stop):
+        return Blueprint.objects.bulk_create(
+            [
+                Blueprint(
+                    workshop=workshop,
+                    name=f"Plan {n:03}",
+                    output_name="Cup",
+                    output_unit=item,
+                )
+                for n in range(start, stop)
+            ]
+        )
+
+    plans = add_blueprints(0, 5)
+    for plan in plans:
+        plan.requirements.create(material=material, quantity=1)
+
+    def measure():
+        with CaptureQueriesContext(connection) as queries:
+            rows = dashboard_site.dashboard_context(dashboard_request)["blueprints"]
+        return [row["pk"] for row in rows], len(queries)
+
+    first, count = measure()
+    assert first == [plan.pk for plan in plans]
+    extra = add_blueprints(5, 100)
+    assert measure() == (first, count)
+    for plan, kind, posted, day in [
+        (extra[-1], "produce", True, 2),
+        (extra[-2], "produce", True, 2),
+        (extra[-3], "produce", True, 1),
+        (extra[-4], "produce", False, 4),
+        (extra[-5], "receive", True, 5),
+    ]:
+        project = Project.objects.create(
+            name=plan.name, workshop=workshop, blueprint=plan
+        )
+        movement = InventoryTransaction.objects.create(
+            workshop=workshop,
+            project=project,
+            kind=kind,
+            occurred_at=f"2026-01-0{day}T00:00Z",
+        )
+        movement.lines.create(material=material, quantity=1)
+        if posted:
+            movement.post()
+    assert measure()[0] == [extra[-2].pk, extra[-1].pk, extra[-3].pk, *first[:2]]

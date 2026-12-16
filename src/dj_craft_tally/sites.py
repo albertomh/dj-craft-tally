@@ -1,9 +1,9 @@
 from collections import Counter
-from datetime import UTC, datetime
 from typing import Any, ClassVar
 
 from django.contrib import admin
 from django.core.exceptions import PermissionDenied
+from django.db.models import F, Max, Q
 from django.template.response import TemplateResponse
 from django.urls import path
 
@@ -18,7 +18,7 @@ from dj_craft_tally.models import (
     Project,
     Workshop,
 )
-from dj_craft_tally.services import expenditure_periods
+from dj_craft_tally.services import expenditure_periods, stock_balances
 
 
 class CustomAdminSite(admin.AdminSite):
@@ -88,15 +88,29 @@ class CustomAdminSite(admin.AdminSite):
             for status, label in Project.Status.choices
         ]
         currencies = {currency.code: currency for currency in Currency.objects.all()}
-        # Never-made blueprints sort last; the sort is stable, so ties keep name order.
-        blueprints = sorted(
-            (
+        recent = (
+            Blueprint.objects.select_related("output_unit")
+            .annotate(
+                latest_production=Max(
+                    "projects__inventory_transactions__occurred_at",
+                    filter=Q(
+                        projects__inventory_transactions__posted=True,
+                        projects__inventory_transactions__kind=InventoryTransaction.Kind.PRODUCE,
+                    ),
+                )
+            )
+            .order_by(F("latest_production").desc(nulls_last=True), "name", "pk")[:5]
+        )
+        blueprints = []
+        for blueprint in recent:
+            runs = blueprint.available_runs()
+            blueprints.append(
                 {
                     "pk": blueprint.pk,
                     "name": blueprint.name,
-                    "runs": blueprint.available_runs(),
+                    "runs": runs,
                     "output": format_quantity(
-                        blueprint.available_output(),
+                        None if runs is None else runs * blueprint.output_quantity,
                         blueprint.output_unit,
                         include_unit_code=True,
                     ),
@@ -109,15 +123,9 @@ class CustomAdminSite(admin.AdminSite):
                             blueprint.cost_per_output_unit().cost_per_unit.items()
                         )
                     ],
-                    "last_made": blueprint.last_made(),
+                    "last_made": blueprint.latest_production,
                 }
-                for blueprint in Blueprint.objects.select_related("output_unit").order_by(
-                    "name"
-                )
-            ),
-            key=lambda b: b["last_made"] or datetime.min.replace(tzinfo=UTC),
-            reverse=True,
-        )[:5]
+            )
 
         expenditure_periods_data = expenditure_periods()
         expenditure_periods_display = [
@@ -154,7 +162,7 @@ class CustomAdminSite(admin.AdminSite):
                 Material.objects.filter(kind=Material.Kind.INPUT)
                 .select_related("workshop", "unit")
                 .with_scheduled_reservations()
-                .order_by("name")[:5]
+                .order_by("name", "pk")[:5]
             ),
         }
 
@@ -174,23 +182,23 @@ class CustomAdminSite(admin.AdminSite):
             **self.dashboard_context(request),
             **(extra_context or {}),
         }
-        for material in context.get("materials_running_low", []):
+        materials = context.get("materials_running_low", [])
+        balances = stock_balances(materials)
+        for material in materials:
+            reserved = material.scheduled_reservation_balance()
             material.dashboard_stock_balance = format_quantity(
-                material.stock_balance(), material.unit, include_unit_code=True
+                balances[material.pk], material.unit, include_unit_code=True
             )
             material.display_scheduled_reservation_balance = format_quantity(
-                material.scheduled_reservation_balance(),
+                reserved,
                 material.unit,
                 include_unit_code=True,
             )
             material.display_available_stock_balance = format_quantity(
-                material.available_stock_balance(),
+                balances[material.pk] - reserved,
                 material.unit,
                 include_unit_code=True,
             )
-        context["materials_running_low"].sort(
-            key=lambda material: material.available_stock_balance()
-        )
         request.current_app = self.name
         return TemplateResponse(request, self.dashboard_template, context)
 

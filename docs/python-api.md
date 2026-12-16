@@ -91,3 +91,23 @@ limited to transactions in the current year.
 read-only metrics. A host can subclass the site and override this method and its template to add
 metrics. The supplied dashboard aggregates data across workshops; host projects must implement
 any required access isolation.
+
+## Read stock for a list
+
+Apply the host's access rules to select the materials the user can see. Pass those
+saved materials from a single database to `stock_balances()`.
+
+```python
+from dj_craft_tally.services import stock_balances
+
+page = list(visible_materials.select_related("unit").with_scheduled_reservations()[:50])
+posted = stock_balances(page)
+for material in page:
+    on_hand = posted[material.pk]
+    available = on_hand - material.scheduled_reservation_balance()
+```
+
+Each ID maps to a Decimal in its own stock unit, including zero for unused materials.
+Drafts and reservations are excluded. Signed quantities are added in Python to preserve
+decimal precision on SQLite. Each batch of up to 500 distinct IDs takes one ledger query.
+For a single material, `material.stock_balance()` remains available.
