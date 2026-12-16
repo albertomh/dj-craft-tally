@@ -31,13 +31,12 @@ A material's on-hand balance is the sum of its posted lines. Scheduled reservati
 available stock, but do not change the ledger. See
 [scheduling](projects.md#schedule-work-and-reserve-stock).
 
-## Checking workshop links before upgrading
+## Check workshop links
 
-Run `python manage.py check_workshop_links` with the upgraded package before enabling
-writes. Use `--database ALIAS` for each database. The command lists model names and IDs
-and exits with an error if it finds inconsistent transaction headers, lines, lot links,
-reservations or equipment materials. It never repairs records. Review flagged records
-against the original workshop records before correcting data.
+Run `python manage.py check_workshop_links` to find inconsistent links in inventory
+transactions, lines, lots, reservations and equipment materials. Use `--database ALIAS`
+to select a database. The command is read-only. If it finds inconsistencies, it lists
+the affected model names and record IDs and exits with an error.
 
 A draft can move only if its lines and linked records match the destination. Posting
 rechecks stored relationships. Correct a failed draft by editing its lines or header.
@@ -47,7 +46,5 @@ quantities cannot move. Equipment must remain in the same workshop as linked mat
 
 Use instance saves and change related fields together. Bulk writes, raw SQL and fixture
 loads can bypass model validation. Serialize concurrent parent moves and child creation
-in the host. Equipment material creation now validates even through related managers.
-Before pinning the release, consumers testing isolation against legacy corruption should
-create a valid link in an isolated test database and use a test-only queryset update to
-simulate the old mismatch. Keep the isolation assertion in place.
+in the host. Creating an equipment material link through a related manager also checks
+that the equipment and material belong to the same workshop.
