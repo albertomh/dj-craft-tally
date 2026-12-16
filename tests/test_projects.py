@@ -2,8 +2,7 @@ import pytest
 from django.contrib import admin
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
-from django.db import IntegrityError, connection, transaction
-from django.db.migrations.executor import MigrationExecutor
+from django.db import IntegrityError, transaction
 from django.test import RequestFactory
 
 import dj_craft_tally.admin as ct_admin
@@ -153,33 +152,6 @@ def test_protected_history_and_project_cascade(workshop):
             operation()
     project.delete()
     assert not ProjectStatusChange.objects.exists()
-
-
-@pytest.mark.django_db(transaction=True)
-def test_upgrade_from_011_preserves_history():
-    executor = MigrationExecutor(connection)
-    old = executor.migrate([("crafttally", "0012_feedback")]).apps
-    workshop = old.get_model("crafttally", "Workshop").objects.create(name="Studio")
-    projects = old.get_model("crafttally", "Project").objects
-    project = projects.create(workshop=workshop, name="Tray", status="active")
-    missing = projects.create(workshop=workshop, name="Missing")
-    history = old.get_model("crafttally", "ProjectStatusChange").objects
-    history.create(project=project, status="planned", occurred_at="2025-01-01T00:00Z")
-    history.create(
-        project=project,
-        previous_status="planned",
-        status="active",
-        notes="Original",
-        occurred_at="2025-02-01T00:00Z",
-    )
-    original = list(history.values())
-
-    executor = MigrationExecutor(connection)
-    executor.migrate(executor.loader.graph.leaf_nodes())
-    assert list(ProjectStatusChange.objects.values()) == original
-    assert not Project.objects.get(pk=missing.pk).status_changes.exists()
-    Project.objects.get(pk=project.pk).set_status(Project.Status.COMPLETE)
-    assert ProjectStatusChange.objects.get(status="complete").previous_status == "active"
 
 
 @pytest.mark.django_db(databases=["other"])

@@ -53,8 +53,7 @@ every step to be completed; the activity name remains independent of the process
 
 Use `Project.objects.create()` for each imported project, setting `created_at` to the known
 creation time. Replay known transitions with `set_status(status, occurred_at=..., notes=...)`.
-Use an outer transaction on the same database for an all-or-nothing import. Saving a
-project preserves existing history and leaves gaps in past transitions unfilled.
+Use an outer transaction on the same database for an all-or-nothing import.
 
 Bulk project creation and queryset status changes are rejected. History entries cannot
 be bulk created, edited or individually removed. Deleting the project still cascades to
