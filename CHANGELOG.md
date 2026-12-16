@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.11.1](https://github.com/albertomh/dj-craft-tally/compare/0.11.0...0.11.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **i18n:** Translate workshop, status and stock validation messages ([#144](https://github.com/albertomh/dj-craft-tally/issues/144)) ([1081814](https://github.com/albertomh/dj-craft-tally/commit/1081814df34a087a78e9cce51e076209a7a974d6))
+* Restrict global dashboard access to superusers by default ([#139](https://github.com/albertomh/dj-craft-tally/issues/139)) ([227bf71](https://github.com/albertomh/dj-craft-tally/commit/227bf71ee6a7369f21a825ce816bbe60c49856c7))
+* Serialize project status history on the write database ([#141](https://github.com/albertomh/dj-craft-tally/issues/141)) ([f8391f8](https://github.com/albertomh/dj-craft-tally/commit/f8391f80eeae2af93ab01725371dabc78c30fa13))
+* Validate workshop links on edits and inventory posting ([#140](https://github.com/albertomh/dj-craft-tally/issues/140)) ([8df3cbc](https://github.com/albertomh/dj-craft-tally/commit/8df3cbcc7b5db25e1a5de8adc4314b6f41b46367))
+
+
+### Performance Improvements
+
+* Batch posted stock reads and limit dashboard costing ([#142](https://github.com/albertomh/dj-craft-tally/issues/142)) ([259b5d7](https://github.com/albertomh/dj-craft-tally/commit/259b5d7ae6aaf2c83729e1971dd0349af9dadce2))
+
 ## [0.11.0](https://github.com/albertomh/dj-craft-tally/compare/0.10.0...0.11.0) (2026-12-15)
 
 
