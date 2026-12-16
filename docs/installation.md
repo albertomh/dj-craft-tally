@@ -55,3 +55,15 @@ For a local documentation preview:
 uv sync --group docs
 uv run zensical serve
 ```
+
+## Upgrading from 0.11.0
+
+The global dashboard now requires an active staff superuser by default. Other staff receive
+HTTP 403 even with model view permissions. Their normal admin permissions are unchanged.
+To grant global reporting access to selected staff, subclass `CustomAdminSite` and override
+`has_dashboard_permission(self, request)`. Set your admin config's `default_site` to the
+dotted path of that subclass. Django still checks active staff access first.
+
+The report includes spending and costs across all workshops. Hosts that restrict rows by
+membership must implement their own access policy and override `dashboard_context(request)`
+with scoped queries before granting access to restricted users.

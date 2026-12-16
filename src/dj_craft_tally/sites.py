@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from typing import Any, ClassVar
 
 from django.contrib import admin
+from django.core.exceptions import PermissionDenied
 from django.template.response import TemplateResponse
 from django.urls import path
 
@@ -157,7 +158,14 @@ class CustomAdminSite(admin.AdminSite):
             ),
         }
 
+    def has_dashboard_permission(self, request) -> bool:
+        """Can this user see reporting data across all workshops?"""
+        return request.user.is_superuser
+
     def dashboard(self, request, extra_context=None):
+        if not self.has_dashboard_permission(request):
+            raise PermissionDenied
+
         context: dict[str, Any] = {
             **self.each_context(request),
             "title": DjCraftTallyConfig.verbose_name,
