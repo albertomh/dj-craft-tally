@@ -48,3 +48,21 @@ waste a negative line. The observed quantity need not match the ledger line.
 Create a **Process** in a workshop and add ordered, named **Process steps** with optional
 instructions. Link activities to steps as work occurs. Steps do not schedule work or require
 every step to be completed; the activity name remains independent of the process.
+
+## Importing projects and updating status
+
+Use `Project.objects.create()` for each imported project, setting `created_at` to the known
+creation time. Replay known transitions with `set_status(status, occurred_at=..., notes=...)`.
+Use an outer transaction on the same database for an all-or-nothing import. Upgrading from
+0.11.0 leaves existing entries and gaps unchanged. No historical dates are inferred.
+
+Bulk project creation and queryset status changes are rejected. History entries cannot
+be bulk created, edited or individually removed. Deleting the project still cascades to
+its history. For notes alone, use `save(update_fields=["description"])` so a stale copy
+cannot restore an earlier status.
+
+Each status save reads the persisted status on the write database in the same transaction
+as the history insert. On databases supporting row locks, competing writers wait their
+turn and each transition starts from the last committed status. A full save of a stale
+instance can therefore change status back. SQLite may reject overlapping writes with a
+database lock error. Retry the entire transaction with a freshly loaded project.

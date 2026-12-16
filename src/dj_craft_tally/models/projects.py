@@ -6,7 +6,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
-from django.db import models, transaction
+from django.db import models, router, transaction
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext_lazy
@@ -23,19 +23,24 @@ MAX_SCALE_TO_BASE = Decimal("999999999.999999")
 
 
 class ProjectQuerySet(models.QuerySet):
-    def update(self, **kwargs):
-        if {"workshop", "workshop_id"} & kwargs.keys():
+    def _check_fields(self, fields):
+        if "status" in fields:
+            raise ValidationError(_("Change project status through the model instance."))
+        if {"workshop", "workshop_id"}.intersection(fields):
             raise ValidationError(
                 _("Change a project's workshop through the model instance.")
             )
+
+    def update(self, **kwargs):
+        self._check_fields(kwargs)
         return super().update(**kwargs)
 
     def bulk_update(self, objs, fields, batch_size=None):
-        if {"workshop", "workshop_id"} & set(fields):
-            raise ValidationError(
-                _("Change a project's workshop through the model instance.")
-            )
+        self._check_fields(fields)
         return super().bulk_update(objs, fields, batch_size=batch_size)
+
+    def bulk_create(self, *args, **kwargs):
+        raise ValidationError(_("Create projects individually to record status history."))
 
 
 class Project(models.Model):
@@ -93,7 +98,8 @@ class Project(models.Model):
         if self.pk and not self._state.adding:
             original = (
                 type(self)
-                .objects.filter(pk=self.pk)
+                .objects.using(self._state.db)
+                .filter(pk=self.pk)
                 .values_list("workshop_id", flat=True)
                 .first()
             )
@@ -133,34 +139,66 @@ class Project(models.Model):
             del self._status_change_notes
 
     def save(self, *args, **kwargs) -> None:
-        self.full_clean()
-        is_adding = self._state.adding
-        previous_status = None
-        if not is_adding and (
-            kwargs.get("update_fields") is None or "status" in kwargs["update_fields"]
-        ):
-            previous_status = (
-                type(self).objects.values_list("status", flat=True).get(pk=self.pk)
-            )
-        with transaction.atomic(using=self._state.db):
-            super().save(*args, **kwargs)
-            if is_adding:
-                ProjectStatusChange.objects.create(
-                    project=self, status=self.status, occurred_at=self.created_at
+        using = kwargs.get("using") or router.db_for_write(type(self), instance=self)
+        kwargs["using"] = using
+        adding = self._state.adding
+        fields = kwargs.get("update_fields")
+        writes_status = fields is None or "status" in fields
+        with transaction.atomic(using=using):
+            previous = ""
+            if not adding and writes_status:
+                previous = (
+                    type(self)
+                    .objects.using(using)
+                    .select_for_update()
+                    .values_list("status", flat=True)
+                    .get(pk=self.pk)
                 )
-            elif previous_status is not None and previous_status != self.status:
-                ProjectStatusChange.objects.create(
-                    project=self,
-                    previous_status=previous_status,
+            # Route FK and constraint validation to the write alias. Django's
+            # validate_unique() probes the default DB for the UUID primary key,
+            # whose uniqueness is already enforced by the insert.
+            old_db = self._state.db
+            self._state.db = using
+            try:
+                self.full_clean(validate_unique=False)
+            finally:
+                self._state.db = old_db
+            super().save(*args, **kwargs)
+            if adding or (writes_status and previous != self.status):
+                ProjectStatusChange.objects.using(using).create(
+                    project_id=self.pk,
+                    previous_status=previous,
                     status=self.status,
-                    occurred_at=getattr(self, "_status_change_occurred_at", None)
-                    or timezone.now(),
+                    occurred_at=self.created_at
+                    if adding
+                    else (
+                        getattr(self, "_status_change_occurred_at", None)
+                        or timezone.now()
+                    ),
                     notes=getattr(self, "_status_change_notes", ""),
                 )
 
 
+class StatusHistoryQuerySet(models.QuerySet):
+    """Keep history append-only while allowing Django's project cascade."""
+
+    def update(self, **kwargs):
+        raise ValidationError(_("Project status history entries cannot be changed."))
+
+    def delete(self):
+        raise ValidationError(_("Project status history entries cannot be deleted."))
+
+    def bulk_update(self, objs, fields, batch_size=None):
+        raise ValidationError(_("Project status history entries cannot be changed."))
+
+    def bulk_create(self, *args, **kwargs):
+        raise ValidationError(_("Bulk creation of status history is not supported."))
+
+
 class ProjectStatusChange(models.Model):
     """An immutable, timestamped entry in a project's status history."""
+
+    objects = StatusHistoryQuerySet.as_manager()  # ty: ignore[missing-argument]
 
     id = models.UUIDField(primary_key=True, default=uuid7, editable=False)
     project = models.ForeignKey(

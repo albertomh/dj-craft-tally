@@ -10,6 +10,10 @@ INSTALLED_APPS = [
     "dj_craft_tally",
 ]
 DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+DATABASES["other"] = {
+    **DATABASES["default"],
+    "TEST": {"MIGRATE": False, "DEPENDENCIES": []},
+}
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 MIDDLEWARE = [
