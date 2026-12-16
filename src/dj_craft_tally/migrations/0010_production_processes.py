@@ -25,7 +25,10 @@ class Migration(migrations.Migration):
             model_name="activity",
             name="occurred_at",
             field=models.DateTimeField(
-                blank=True, help_text="Use when the time is known.", null=True
+                blank=True,
+                help_text="Use when the time is known.",
+                null=True,
+                verbose_name="Occurred at",
             ),
         ),
         migrations.CreateModel(
