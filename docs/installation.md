@@ -56,10 +56,11 @@ uv sync --group docs
 uv run zensical serve
 ```
 
-## Upgrading from 0.11.0
+## Admin dashboard permissions
 
-The global dashboard now requires an active staff superuser by default. Other staff receive
-HTTP 403 even with model view permissions. Their normal admin permissions are unchanged.
+By default, only active staff users who are superusers can open the global dashboard.
+Other active staff receive HTTP 403 even if they have permission to view individual models.
+
 To grant global reporting access to selected staff, subclass `CustomAdminSite` and override
 `has_dashboard_permission(self, request)`. Set your admin config's `default_site` to the
 dotted path of that subclass. Django still checks active staff access first.
