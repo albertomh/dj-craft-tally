@@ -36,7 +36,7 @@ def test_draft_revalidates_persisted_lines(material, other):
     with pytest.raises(ValidationError) as error:
         entry.save()
     assert "workshop" in error.value.message_dict
-    # Simulate a legacy row, bypassing the public ledger manager.
+    # Bypass save validation to test the independent check at posting.
     InventoryTransaction._base_manager.filter(pk=entry.pk).update(
         workshop=material.workshop
     )
