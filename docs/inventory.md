@@ -31,20 +31,6 @@ A material's on-hand balance is the sum of its posted lines. Scheduled reservati
 available stock, but do not change the ledger. See
 [scheduling](projects.md#schedule-work-and-reserve-stock).
 
-## Check workshop links
-
-Run `python manage.py check_workshop_links` to find inconsistent links in inventory
-transactions, lines, lots, reservations and equipment materials. Use `--database ALIAS`
-to select a database. The command is read-only. If it finds inconsistencies, it lists
-the affected model names and record IDs and exits with an error.
-
-A draft can move only if its lines and linked records match the destination. Posting
-rechecks stored relationships. Correct a failed draft by editing its lines or header.
-Schedules can move between projects if reservations still match the workshop. Projects
-with reservations, activities or inventory transactions and materials with dependent
-quantities cannot move. Equipment must remain in the same workshop as linked materials.
-
-Use instance saves and change related fields together. Bulk writes, raw SQL and fixture
-loads can bypass model validation. Serialize concurrent parent moves and child creation
-in the host. Creating an equipment material link through a related manager also checks
-that the equipment and material belong to the same workshop.
+Posting checks that the transaction and its lines belong to the same workshop.
+If the check fails, the draft stays editable and stock balances stay unchanged.
+Bulk writes, raw SQL and fixture loads can bypass model validation.

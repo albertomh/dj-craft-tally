@@ -1,9 +1,6 @@
-from io import StringIO
-
 import pytest
 from django.contrib import admin
 from django.core.exceptions import ValidationError
-from django.core.management import CommandError, call_command
 from django.utils import timezone
 
 from dj_craft_tally.admin.activities import ProjectStockReservationInline
@@ -39,7 +36,6 @@ def test_draft_revalidates_persisted_lines(material, other):
     with pytest.raises(ValidationError) as error:
         entry.save()
     assert "workshop" in error.value.message_dict
-    call_command("check_workshop_links")
     # Simulate a legacy row, bypassing the public ledger manager.
     InventoryTransaction._base_manager.filter(pk=entry.pk).update(
         workshop=material.workshop
@@ -49,10 +45,8 @@ def test_draft_revalidates_persisted_lines(material, other):
     entry.refresh_from_db()
     assert not entry.posted
     assert material.stock_balance() == foreign.stock_balance() == 0
-    output = StringIO()
-    with pytest.raises(CommandError, match="1 inconsistent"):
-        call_command("check_workshop_links", stdout=output)
-    assert str(line.pk) in output.getvalue()
+    with pytest.raises(ValidationError, match="workshop"):
+        entry.full_clean()
     line.material = material
     line.save()
     entry.post()
