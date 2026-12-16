@@ -2,6 +2,7 @@ from decimal import Decimal
 from typing import ClassVar
 
 from django.contrib import admin
+from django.contrib.admin.views.main import ChangeList
 from django.db import models
 from django.forms import ModelForm, Textarea
 from django.urls import reverse
@@ -22,6 +23,7 @@ from dj_craft_tally.models import (
     MaterialLot,
     ProjectStockReservation,
 )
+from dj_craft_tally.services import stock_balances
 
 
 class BlueprintMaterialRequirementForm(ModelForm):
@@ -94,7 +96,7 @@ class BlueprintAdmin(admin.ModelAdmin):
         "output_name",
         "display_output_quantity",
         "display_cost_per_output_unit",
-        "available_runs",
+        "display_available_runs",
         "display_available_output",
     )
     list_select_related: ClassVar = ("output_unit",)
@@ -110,10 +112,19 @@ class BlueprintAdmin(admin.ModelAdmin):
             obj.output_quantity, obj.output_unit, include_unit_code=True
         )
 
+    @admin.display(description=_("Available runs"))
+    def display_available_runs(self, obj):
+        if not hasattr(obj, "_page_runs"):
+            obj._page_runs = obj.available_runs()
+        return obj._page_runs
+
     @admin.display(description=_("Available output"))
     def display_available_output(self, obj):
+        runs = self.display_available_runs(obj)
         return format_quantity(
-            obj.available_output(), obj.output_unit, include_unit_code=True
+            None if runs is None else runs * obj.output_quantity,
+            obj.output_unit,
+            include_unit_code=True,
         )
 
     @admin.display(description=_("Cost per output unit"))
@@ -184,6 +195,20 @@ class MaterialStockReservationInline(admin.TabularInline):
         return format_quantity(obj.quantity, obj.material.unit, include_unit_code=True)
 
 
+class MaterialChangeList(ChangeList):
+    def get_results(self, request):
+        super().get_results(request)
+        balances = stock_balances(self.result_list)
+        for material in self.result_list:
+            material._page_balance = balances[material.pk]
+
+
+def _stock_balance(material):
+    if hasattr(material, "_page_balance"):
+        return material._page_balance
+    return material.stock_balance()
+
+
 @admin.register(Material)
 class MaterialAdmin(admin.ModelAdmin):
     inlines: ClassVar = (MaterialLotInline, MaterialStockReservationInline)
@@ -196,7 +221,7 @@ class MaterialAdmin(admin.ModelAdmin):
         "display_scheduled_reservations",
         "display_available_stock",
     )
-    list_select_related: ClassVar = ("unit",)
+    list_select_related: ClassVar = ("unit", "workshop")
     list_filter: ClassVar = ("workshop", "kind")
     search_fields: ClassVar = ("name", "brand")
     ordering: ClassVar = ("kind", "name")
@@ -204,9 +229,12 @@ class MaterialAdmin(admin.ModelAdmin):
         rows=5, min_width=_WIDE_TEXTAREA_MIN_WIDTH
     )
 
+    def get_changelist(self, request, **kwargs):
+        return MaterialChangeList
+
     @admin.display(description=_("Stock balance"))
     def display_stock_balance(self, obj):
-        return format_quantity(obj.stock_balance(), obj.unit, include_unit_code=True)
+        return format_quantity(_stock_balance(obj), obj.unit, include_unit_code=True)
 
     @admin.display(description=_("Reservations"))
     def display_scheduled_reservations(self, obj):
@@ -217,7 +245,9 @@ class MaterialAdmin(admin.ModelAdmin):
     @admin.display(description=_("Available stock"))
     def display_available_stock(self, obj):
         return format_quantity(
-            obj.available_stock_balance(), obj.unit, include_unit_code=True
+            _stock_balance(obj) - obj.scheduled_reservation_balance(),
+            obj.unit,
+            include_unit_code=True,
         )
 
     def get_queryset(self, request):

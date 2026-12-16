@@ -1,10 +1,12 @@
 """Reusable domain services for inventory and workshop reporting."""
 
 import calendar
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, time, timedelta
 from decimal import Decimal
 from typing import TYPE_CHECKING, TypedDict
+from uuid import UUID
 
 from django.db.models import Sum
 from django.utils import timezone
@@ -13,11 +15,44 @@ from django.utils.translation import gettext_lazy as _
 from dj_craft_tally.models import (
     CurrencyTransaction,
     InventoryTransactionLine,
+    Material,
     ProjectStockReservation,
 )
 
 if TYPE_CHECKING:
     from dj_craft_tally.models import EquipmentMaterial
+
+
+def stock_balances(materials: Iterable[Material]) -> dict[UUID, Decimal]:
+    """Sum posted movements for an already scoped set of materials on one database."""
+    balances = {}
+    using = None
+    for material in materials:
+        if material._state.adding:
+            message = "Stock balances require saved materials."
+            raise ValueError(message)
+        if using is not None and material._state.db != using:
+            message = "Stock balances require materials from one database."
+            raise ValueError(message)
+        using = material._state.db
+        balances[material.pk] = Decimal(0)
+
+    # SQLite SUM uses floating point. Stream signed decimals instead, in
+    # bounded ID batches to respect database parameter limits.
+    ids = list(balances)
+    batch_size = 500
+    for start in range(0, len(ids), batch_size):
+        lines = (
+            InventoryTransactionLine.objects.using(using)
+            .filter(
+                material_id__in=ids[start : start + batch_size], transaction__posted=True
+            )
+            .order_by()
+            .values_list("material_id", "quantity")
+        )
+        for material_id, quantity in lines.iterator():
+            balances[material_id] += quantity
+    return balances
 
 
 class ConsumableForecastError(ValueError):

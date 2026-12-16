@@ -46,8 +46,9 @@ converted automatically. Display decimal places control rounding in admin, not s
 
 The custom admin dashboard is at `admin/crafttally/` when admin is mounted at `admin/`. It shows
 project counts, blueprint estimates, recent inventory transactions, expenditure and a selection
-of input materials. The material selection is limited to the first five by name before sorting
-by available balance, so it is not a complete low-stock report.
+of input materials. It shows the first five inputs by name because quantities in different
+units cannot be ranked together. Blueprints are limited to five by most recent posted
+production, then name and ID, with never-produced designs last.
 
 For a local documentation preview:
 

@@ -975,8 +975,8 @@ msgid "No inventory movements recorded yet."
 msgstr "Aún no hay movimientos de stock."
 
 #: templates/admin/crafttally_index.html:133
-msgid "Materials running low"
-msgstr "Materiales con poco stock"
+msgid "Input materials"
+msgstr "Materiales de entrada"
 
 #: templates/admin/crafttally_index.html:160
 msgid "No materials tracked."
