@@ -20,7 +20,7 @@ urlpatterns = [path("admin/", site.urls)]
     ("role", "expected"),
     [
         ("anonymous", 302),
-        ("inactive", 302),
+        ("inactive_superuser", 302),
         ("staff", 403),
         ("viewer", 403),
         ("superuser", 200),
@@ -32,8 +32,8 @@ def test_dashboard_access(client, django_user_model, monkeypatch, role, expected
         user = django_user_model.objects.create_user(
             username=role,
             is_staff=True,
-            is_active=role != "inactive",
-            is_superuser=role in {"inactive", "superuser"},
+            is_active=role != "inactive_superuser",
+            is_superuser=role in {"inactive_superuser", "superuser"},
         )
         if role == "viewer":
             user.user_permissions.add(Permission.objects.get(codename="view_workshop"))
