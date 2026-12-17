@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/albertomh/dj-craft-tally/compare/0.11.1...0.12.0) (2026-12-17)
+
+
+### Features
+
+* **i18n:** Add German translations and enable them in the demo ([#146](https://github.com/albertomh/dj-craft-tally/issues/146)) ([6d33f16](https://github.com/albertomh/dj-craft-tally/commit/6d33f16e7f02f06be1201e06e7400216068401b2))
+
 ## [0.11.1](https://github.com/albertomh/dj-craft-tally/compare/0.11.0...0.11.1) (2026-12-16)
 
 
