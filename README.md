@@ -179,7 +179,7 @@ the package directory:
 
 ```sh
 cd src/dj_craft_tally && \
-uv run django-admin makemessages -l es_ES -l fr_FR
+uv run django-admin makemessages -l de_DE -l es_ES -l fr_FR
 ```
 
 Review and update the generated `.po` files, then compile them to `.mo` files.
@@ -187,12 +187,14 @@ Commit both formats so wheels and source distributions include translations:
 
 ```sh
 cd src/dj_craft_tally && \
+msgfmt -o locale/de_DE/LC_MESSAGES/django.mo \
+  locale/de_DE/LC_MESSAGES/django.po
 msgfmt -o locale/es_ES/LC_MESSAGES/django.mo \
   locale/es_ES/LC_MESSAGES/django.po
 msgfmt -o locale/fr_FR/LC_MESSAGES/django.mo \
   locale/fr_FR/LC_MESSAGES/django.po
 ```
 
-The demo enables `es-es` and `fr-fr` and exposes Django's standard language
+The demo enables `de-de`, `es-es` and `fr-fr` and exposes Django's standard language
 switching endpoint at `/i18n/`. To see translations in action: run the demo as above,
 switch language in the session, and visit `/admin/crafttally/`.

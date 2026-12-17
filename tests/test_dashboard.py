@@ -260,3 +260,14 @@ def test_dashboard_limits_costing_before_loading_details(
         if posted:
             movement.post()
     assert measure()[0] == [extra[-2].pk, extra[-1].pk, extra[-3].pk, *first[:2]]
+
+
+@pytest.mark.django_db
+@override_settings(ROOT_URLCONF="tests.admin_urls", ALLOWED_HOSTS=["testserver"])
+@override("de-de")
+def test_german_dashboard(dashboard_site, dashboard_request):
+    content = render_dashboard(dashboard_site, dashboard_request)
+    assert "Werkstätten" in content
+    assert "Ausrüstung" in content
+    assert "Projekte nach Status" in content
+    assert str(Project.Status.PLANNED.label) == "Geplant"
