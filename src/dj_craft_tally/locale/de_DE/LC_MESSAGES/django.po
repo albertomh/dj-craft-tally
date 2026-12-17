@@ -1,0 +1,1020 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dj-craft-tally\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 21:31+0000\n"
+"PO-Revision-Date: 2026-12-17 09:00+0000\n"
+"Last-Translator: Codex\n"
+"Language-Team: German\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: admin/activities.py:53 models/projects.py:369 models/projects.py:386
+msgid "Process"
+msgstr "Prozess"
+
+#: admin/activities.py:95
+msgid "Media"
+msgstr "Medien"
+
+#: admin/activities.py:100
+msgid "Manage media"
+msgstr "Medien verwalten"
+
+#: admin/activities.py:139 models/materials.py:435 models/materials.py:546
+#: models/projects.py:68 models/projects.py:470
+#: templates/admin/crafttally_index.html:64
+msgid "Blueprint"
+msgstr "Bauplan"
+
+#: admin/activities.py:177 admin/activities.py:296 admin/inventory.py:50
+#: admin/inventory.py:110 models/finance.py:60 models/inventory.py:62
+#: models/projects.py:84 models/projects.py:206 models/projects.py:253
+#: models/projects.py:452 models/projects.py:726
+#: templates/admin/crafttally_index.html:109
+msgid "Project"
+msgstr "Projekt"
+
+#: admin/activities.py:284 models/inventory.py:55 models/projects.py:214
+#: models/projects.py:511
+msgid "Occurred at"
+msgstr "Zeitpunkt"
+
+#: admin/currency.py:62 models/finance.py:31
+msgid "Amount"
+msgstr "Betrag"
+
+#: admin/inventory.py:21 admin/inventory.py:118 admin/materials.py:193
+#: models/inventory.py:196 models/materials.py:557 models/projects.py:313
+#: models/projects.py:600 models/projects.py:648
+msgid "Quantity"
+msgstr "Menge"
+
+#: admin/inventory.py:59
+msgid "Post selected draft transactions"
+msgstr "Ausgewählte Entwürfe buchen"
+
+#: admin/inventory.py:104 admin/materials.py:292 models/inventory.py:183
+#: models/materials.py:105 models/materials.py:232 models/materials.py:339
+#: models/materials.py:552 models/projects.py:308 models/projects.py:642
+#: templates/admin/crafttally_index.html:139
+msgid "Material"
+msgstr "Material"
+
+#: admin/materials.py:90
+msgid "Cost estimate"
+msgstr "Kostenschätzung"
+
+#: admin/materials.py:109 models/materials.py:417
+msgid "Output quantity"
+msgstr "Ausgabemenge"
+
+#: admin/materials.py:115 templates/admin/crafttally_index.html:65
+msgid "Available runs"
+msgstr "Mögliche Durchläufe"
+
+#: admin/materials.py:121 templates/admin/crafttally_index.html:59
+#: templates/admin/crafttally_index.html:66
+msgid "Available output"
+msgstr "Mögliche Produktionsmenge"
+
+#: admin/materials.py:130 templates/admin/crafttally_index.html:67
+msgid "Cost per output unit"
+msgstr "Kosten pro Stück"
+
+#: admin/materials.py:168 admin/materials.py:298 models/materials.py:240
+msgid "Quantity per package"
+msgstr "Menge pro Packung"
+
+#: admin/materials.py:174 admin/materials.py:304
+msgid "Paid"
+msgstr "Bezahlt"
+
+#: admin/materials.py:235 templates/admin/crafttally_index.html:140
+msgid "Stock balance"
+msgstr "Lagerbestand"
+
+#: admin/materials.py:239 templates/admin/crafttally_index.html:141
+msgid "Reservations"
+msgstr "Reservierungen"
+
+#: admin/materials.py:245 templates/admin/crafttally_index.html:142
+msgid "Available stock"
+msgstr "Verfügbarer Bestand"
+
+#: display.py:47
+#, python-format
+msgid "Exact: %(value)s"
+msgstr "Exakt: %(value)s"
+
+#: models/core.py:24 models/core.py:105 models/core.py:189
+#: models/equipment.py:36 models/materials.py:91 models/materials.py:414
+#: models/projects.py:65 models/projects.py:364 models/projects.py:391
+#: models/projects.py:458 models/projects.py:598
+msgid "Name"
+msgstr "Name"
+
+#: models/core.py:25 models/finance.py:29 models/materials.py:99
+#: models/materials.py:429 models/projects.py:77 models/projects.py:365
+msgid "Description"
+msgstr "Beschreibung"
+
+#: models/core.py:27 models/core.py:61 models/finance.py:28
+#: models/materials.py:101 models/materials.py:431 models/projects.py:79
+#: models/projects.py:751
+msgid "Created at"
+msgstr "Erstellt am"
+
+#: models/core.py:31 models/core.py:49 models/equipment.py:32
+#: models/finance.py:24 models/inventory.py:50 models/materials.py:86
+#: models/materials.py:410 models/projects.py:61 models/projects.py:360
+#: models/projects.py:445 templates/admin/crafttally_index.html:138
+msgid "Workshop"
+msgstr "Werkstatt"
+
+#: models/core.py:32 templates/admin/crafttally_index.html:12
+msgid "Workshops"
+msgstr "Werkstätten"
+
+#: models/core.py:43
+msgid "Owner"
+msgstr "Inhaber"
+
+#: models/core.py:44
+msgid "Member"
+msgstr "Mitglied"
+
+#: models/core.py:55
+msgid "User"
+msgstr "Benutzer"
+
+#: models/core.py:59 models/materials.py:343 models/projects.py:646
+msgid "Role"
+msgstr "Rolle"
+
+#: models/core.py:65
+msgid "Workshop membership"
+msgstr "Werkstattmitgliedschaft"
+
+#: models/core.py:66
+msgid "Workshop memberships"
+msgstr "Werkstattmitgliedschaften"
+
+#: models/core.py:76
+#, python-format
+msgid "%(user)s in %(workshop)s"
+msgstr "%(user)s in %(workshop)s"
+
+#: models/core.py:91
+msgid "Count"
+msgstr "Anzahl"
+
+#: models/core.py:92
+msgid "Mass"
+msgstr "Masse"
+
+#: models/core.py:93
+msgid "Volume"
+msgstr "Volumen"
+
+#: models/core.py:94
+msgid "Length"
+msgstr "Länge"
+
+#: models/core.py:95
+msgid "Area"
+msgstr "Fläche"
+
+#: models/core.py:96
+msgid "Time"
+msgstr "Zeit"
+
+#: models/core.py:100 models/core.py:188
+msgid "Code"
+msgstr "Code"
+
+#: models/core.py:103
+msgid "A stable identifier, such as g, mL, or item."
+msgstr "Eine feste Kennung wie g, mL oder Stück."
+
+#: models/core.py:106 models/core.py:190
+msgid "Symbol"
+msgstr "Symbol"
+
+#: models/core.py:107
+msgid "Dimension"
+msgstr "Dimension"
+
+#: models/core.py:110
+msgid "Base unit"
+msgstr "Basiseinheit"
+
+#: models/core.py:115
+msgid "Unit in which the conversion scale is expressed, if known."
+msgstr "Einheit, in der der Umrechnungsfaktor angegeben wird, sofern bekannt."
+
+#: models/core.py:118
+msgid "Decimal places"
+msgstr "Nachkommastellen"
+
+#: models/core.py:121
+msgid "Decimal places used when displaying quantities in this unit."
+msgstr "Anzahl der Nachkommastellen bei der Anzeige von Mengen in dieser Einheit."
+
+#: models/core.py:124
+msgid "Conversion factor"
+msgstr "Umrechnungsfaktor"
+
+#: models/core.py:132
+msgid "How many base units this unit represents within its dimension."
+msgstr "Gibt an, wie vielen Basiseinheiten dieser Dimension die Einheit entspricht."
+
+#: models/core.py:136 models/projects.py:607 models/projects.py:657
+msgid "Unit"
+msgstr "Einheit"
+
+#: models/core.py:137
+msgid "Units"
+msgstr "Einheiten"
+
+#: models/core.py:163
+msgid "A base unit must have a scale of 1."
+msgstr "Die Basiseinheit muss den Umrechnungsfaktor 1 haben."
+
+#: models/core.py:169
+msgid "The base unit must have the same dimension."
+msgstr "Die Basiseinheit muss dieselbe Dimension haben."
+
+#: models/core.py:175
+msgid "The base unit must refer to itself and have a scale of 1."
+msgstr "Die Basiseinheit muss auf sich selbst verweisen und den Umrechnungsfaktor 1 haben."
+
+#: models/core.py:185
+msgid "Prefix"
+msgstr "Präfix"
+
+#: models/core.py:186
+msgid "Suffix"
+msgstr "Suffix"
+
+#: models/core.py:192
+msgid "Symbol position"
+msgstr "Symbolposition"
+
+#: models/core.py:199 models/finance.py:38
+msgid "Currency"
+msgstr "Währung"
+
+#: models/core.py:200
+msgid "Currencies"
+msgstr "Währungen"
+
+#: models/equipment.py:23
+msgid "3D printer"
+msgstr "3D-Drucker"
+
+#: models/equipment.py:24
+msgid "Laser cutter"
+msgstr "Laserschneider"
+
+#: models/equipment.py:25
+msgid "CNC machine"
+msgstr "CNC-Maschine"
+
+#: models/equipment.py:26
+msgid "Cutting machine"
+msgstr "Schneidemaschine"
+
+#: models/equipment.py:27
+msgid "Other"
+msgstr "Sonstiges"
+
+#: models/equipment.py:37 models/inventory.py:54 models/materials.py:92
+#: templates/admin/crafttally_index.html:107
+msgid "Type"
+msgstr "Typ"
+
+#: models/equipment.py:38
+msgid "Technology"
+msgstr "Technologie"
+
+#: models/equipment.py:39
+msgid "Manufacturer"
+msgstr "Hersteller"
+
+#: models/equipment.py:40
+msgid "Model"
+msgstr "Modell"
+
+#: models/equipment.py:42
+msgid "Purchased or first used on"
+msgstr "Kauf oder erste Nutzung am"
+
+#: models/equipment.py:45
+msgid "Date purchased or first put into use, if known."
+msgstr "Datum des Kaufs oder der ersten Nutzung, sofern bekannt."
+
+#: models/equipment.py:47 models/finance.py:57 models/inventory.py:77
+#: models/inventory.py:201 models/materials.py:246 models/materials.py:563
+#: models/projects.py:218 models/projects.py:263 models/projects.py:319
+#: models/projects.py:519 models/projects.py:611 models/projects.py:672
+#: models/projects.py:740
+msgid "Notes"
+msgstr "Notizen"
+
+#: models/equipment.py:50 models/finance.py:80 models/materials.py:333
+#: models/projects.py:478
+msgid "Equipment"
+msgstr "Ausrüstung"
+
+#: models/equipment.py:51 templates/admin/crafttally_index.html:16
+msgctxt "plural"
+msgid "Equipment"
+msgstr "Ausrüstung"
+
+#: models/equipment.py:71
+msgid "Linked materials must belong to this workshop."
+msgstr "Verknüpfte Materialien müssen zu dieser Werkstatt gehören."
+
+#: models/finance.py:34
+msgid "Negative for expenses, positive for income."
+msgstr "Negativ für Ausgaben, positiv für Einnahmen."
+
+#: models/finance.py:43
+msgid "Category"
+msgstr "Kategorie"
+
+#: models/finance.py:46
+msgid "Optional category or account path, such as workshop:tools."
+msgstr "Optionale Kategorie oder Kontopfad, z. B. werkstatt:werkzeuge."
+
+#: models/finance.py:49
+msgid "Payment account"
+msgstr "Zahlungskonto"
+
+#: models/finance.py:52
+msgid "Optional payment account or other source of funds."
+msgstr "Optionales Zahlungskonto oder andere Geldquelle."
+
+#: models/finance.py:54
+msgid "Merchant"
+msgstr "Händler"
+
+#: models/finance.py:55
+msgid "Order reference"
+msgstr "Bestellreferenz"
+
+#: models/finance.py:56
+msgid "URL"
+msgstr "URL"
+
+#: models/finance.py:69 models/inventory.py:189 models/materials.py:249
+msgid "Material lot"
+msgstr "Materialcharge"
+
+#: models/finance.py:75
+msgid "The whole transaction is the cost of this lot; income cannot be linked."
+msgstr "Der gesamte Buchungsbetrag entspricht den Kosten dieser Charge. Einnahmen können nicht verknüpft werden."
+
+#: models/finance.py:88
+msgid "Financial transaction"
+msgstr "Finanztransaktion"
+
+#: models/finance.py:89
+msgid "Financial transactions"
+msgstr "Finanztransaktionen"
+
+#: models/finance.py:110
+msgid "This must belong to the same workshop."
+msgstr "Dieser Eintrag muss zu derselben Werkstatt gehören."
+
+#: models/finance.py:112
+msgid "A material lot purchase cannot be income."
+msgstr "Der Kauf einer Materialcharge kann keine Einnahme sein."
+
+#: models/inventory.py:23 models/inventory.py:29
+msgid "Bulk updates of inventory records are not supported."
+msgstr "Bestandsdaten können nicht gesammelt aktualisiert werden."
+
+#: models/inventory.py:26
+msgid "Bulk deletion of inventory records is not supported."
+msgstr "Bestandsdaten können nicht gesammelt gelöscht werden."
+
+#: models/inventory.py:33
+msgid "Bulk creation of inventory records is not supported."
+msgstr "Bestandsdaten können nicht gesammelt angelegt werden."
+
+#: models/inventory.py:42
+msgid "Received"
+msgstr "Eingegangen"
+
+#: models/inventory.py:43
+msgid "Produced"
+msgstr "Hergestellt"
+
+#: models/inventory.py:44
+msgid "Consumed"
+msgstr "Verbraucht"
+
+#: models/inventory.py:45
+msgid "Adjusted"
+msgstr "Korrigiert"
+
+#: models/inventory.py:57 models/projects.py:216 models/projects.py:517
+msgid "Recorded at"
+msgstr "Erfasst am"
+
+#: models/inventory.py:59
+msgid "Posted"
+msgstr "Gebucht"
+
+#: models/inventory.py:70 models/projects.py:522 models/projects.py:594
+#: models/projects.py:636 models/projects.py:734
+msgid "Activity"
+msgstr "Aktivität"
+
+#: models/inventory.py:76 models/materials.py:236 models/projects.py:484
+#: templates/admin/crafttally_index.html:108
+msgid "Reference"
+msgstr "Referenz"
+
+#: models/inventory.py:80
+msgid "Inventory transaction"
+msgstr "Bestandsbewegung"
+
+#: models/inventory.py:81
+msgid "Inventory transactions"
+msgstr "Bestandsbewegungen"
+
+#: models/inventory.py:100
+msgid "All lines must belong to the transaction's workshop."
+msgstr "Alle Positionen müssen zur Werkstatt der Buchung gehören."
+
+#: models/inventory.py:103
+msgid "The project must belong to the transaction's workshop."
+msgstr "Das Projekt muss zur Werkstatt der Buchung gehören."
+
+#: models/inventory.py:108
+msgid "The activity must belong to the transaction's workshop."
+msgstr "Die Aktivität muss zur Werkstatt der Buchung gehören."
+
+#: models/inventory.py:112
+msgid "The activity must belong to the selected project."
+msgstr "Die Aktivität muss zum ausgewählten Projekt gehören."
+
+#: models/inventory.py:126
+msgid "Posted inventory transactions cannot be changed."
+msgstr "Gebuchte Bestandsbewegungen können nicht geändert werden."
+
+#: models/inventory.py:129
+msgid "Use post() to post an inventory transaction."
+msgstr "Verwende post(), um eine Bestandsbewegung zu buchen."
+
+#: models/inventory.py:141
+msgid "Posted inventory transactions cannot be deleted."
+msgstr "Gebuchte Bestandsbewegungen können nicht gelöscht werden."
+
+#: models/inventory.py:151
+msgid "This inventory transaction is already posted."
+msgstr "Diese Bestandsbewegung ist bereits gebucht."
+
+#: models/inventory.py:155
+msgid "An inventory transaction needs at least one line."
+msgstr "Eine Bestandsbewegung benötigt mindestens eine Position."
+
+#: models/inventory.py:162 models/inventory.py:221
+msgid "The lot must belong to the selected material."
+msgstr "Die Charge muss zum ausgewählten Material gehören."
+
+#: models/inventory.py:177
+msgid "Transaction"
+msgstr "Buchung"
+
+#: models/inventory.py:199 models/materials.py:560 models/projects.py:317
+msgid "Quantity in the material's stock unit."
+msgstr "Menge in der Lagereinheit des Materials."
+
+#: models/inventory.py:204
+msgid "Inventory transaction line"
+msgstr "Buchungsposition"
+
+#: models/inventory.py:205
+msgid "Inventory transaction lines"
+msgstr "Buchungspositionen"
+
+#: models/inventory.py:219
+msgid "Lines cannot be added to a posted transaction."
+msgstr "Zu einer abgeschlossenen Buchung können keine Positionen hinzugefügt werden."
+
+#: models/inventory.py:228
+msgid "The material must belong to the transaction's workshop."
+msgstr "Das Material muss zur Werkstatt der Buchung gehören."
+
+#: models/inventory.py:240
+msgid "An inventory line cannot be moved to another transaction."
+msgstr "Eine Bestandsposition kann nicht in eine andere Buchung verschoben werden."
+
+#: models/inventory.py:255
+msgid "Lines of posted inventory transactions cannot be changed."
+msgstr "Positionen gebuchter Bestandsbewegungen können nicht geändert werden."
+
+#: models/inventory.py:275
+msgid "Lines of posted inventory transactions cannot be deleted."
+msgstr "Positionen gebuchter Bestandsbewegungen können nicht gelöscht werden."
+
+#: models/materials.py:61
+msgid "Material stock units must be changed through the model instance."
+msgstr "Lagereinheiten müssen über die Modellinstanz geändert werden."
+
+#: models/materials.py:79 models/materials.py:327 models/projects.py:629
+msgid "Input"
+msgstr "Eingangsmaterial"
+
+#: models/materials.py:80 models/projects.py:630
+msgid "Output"
+msgstr "Erzeugnis"
+
+#: models/materials.py:81
+msgid "Intermediate"
+msgstr "Zwischenprodukt"
+
+#: models/materials.py:90
+msgid "Brand"
+msgstr "Marke"
+
+#: models/materials.py:95
+msgid "Stock unit"
+msgstr "Lagereinheit"
+
+#: models/materials.py:106 templates/admin/crafttally_index.html:20
+msgid "Materials"
+msgstr "Materialien"
+
+#: models/materials.py:163
+msgid "A material in use cannot change workshop."
+msgstr "Ein verwendetes Material kann die Werkstatt nicht wechseln."
+
+#: models/materials.py:173
+msgid "The stock unit cannot change while quantities depend on it."
+msgstr "Die Lagereinheit kann nicht geändert werden, solange Mengen von ihr abhängen."
+
+#: models/materials.py:208 models/materials.py:295
+msgid "A lot's material and received quantity cannot be changed."
+msgstr "Material und Eingangsmenge einer Charge können nicht geändert werden."
+
+#: models/materials.py:221
+msgid "Create lots individually to record their receipts."
+msgstr "Lege Chargen einzeln an, um ihren Eingang zu erfassen."
+
+#: models/materials.py:237
+msgid "Supplier"
+msgstr "Lieferant"
+
+#: models/materials.py:238
+msgid "Number of packages"
+msgstr "Anzahl der Packungen"
+
+#: models/materials.py:245
+msgid "Received at"
+msgstr "Eingegangen am"
+
+#: models/materials.py:250
+msgid "Material lots"
+msgstr "Materialchargen"
+
+#: models/materials.py:267
+msgid "Enter at least one package."
+msgstr "Gib mindestens eine Packung ein."
+
+#: models/materials.py:328
+msgid "Replacement"
+msgstr "Ersatzteil"
+
+#: models/materials.py:345
+msgid "Reorder threshold"
+msgstr "Meldebestand"
+
+#: models/materials.py:351
+msgid "Minimum quantity to retain in the material's stock unit before reordering."
+msgstr "Mindestmenge in der Lagereinheit des Materials, bei der nachbestellt werden soll."
+
+#: models/materials.py:356
+msgid "Equipment material"
+msgstr "Ausrüstungsmaterial"
+
+#: models/materials.py:357
+msgid "Equipment materials"
+msgstr "Ausrüstungsmaterialien"
+
+#: models/materials.py:375
+msgid "Equipment and material must belong to the same workshop."
+msgstr "Ausrüstung und Material müssen zur selben Werkstatt gehören."
+
+#: models/materials.py:415
+msgid "Output name"
+msgstr "Produktname"
+
+#: models/materials.py:425
+msgid "Output unit"
+msgstr "Produkteinheit"
+
+#: models/materials.py:436 templates/admin/crafttally_index.html:24
+msgid "Blueprints"
+msgstr "Baupläne"
+
+#: models/materials.py:566
+msgid "Blueprint material requirement"
+msgstr "Materialbedarf des Bauplans"
+
+#: models/materials.py:567
+msgid "Blueprint material requirements"
+msgstr "Materialbedarfe des Bauplans"
+
+#: models/materials.py:585
+msgid "The material must belong to the blueprint's workshop."
+msgstr "Das Material muss zur Werkstatt des Bauplans gehören."
+
+#: models/projects.py:28
+msgid "Change project status through the model instance."
+msgstr "Ändere den Projektstatus über die Modellinstanz."
+
+#: models/projects.py:31
+msgid "Change a project's workshop through the model instance."
+msgstr "Ändere die Werkstatt eines Projekts über die Modellinstanz."
+
+#: models/projects.py:43
+msgid "Create projects individually to record status history."
+msgstr "Lege Projekte einzeln an, um den Statusverlauf zu erfassen."
+
+#: models/projects.py:52
+msgid "Planned"
+msgstr "Geplant"
+
+#: models/projects.py:53
+msgid "Active"
+msgstr "Aktiv"
+
+#: models/projects.py:54
+msgid "Stalled"
+msgstr "Ins Stocken geraten"
+
+#: models/projects.py:55 models/projects.py:247
+msgid "Complete"
+msgstr "Abgeschlossen"
+
+#: models/projects.py:56
+msgid "Abandoned"
+msgstr "Aufgegeben"
+
+#: models/projects.py:75 models/projects.py:213 models/projects.py:261
+msgid "Status"
+msgstr "Status"
+
+#: models/projects.py:81
+msgid "Completed at"
+msgstr "Abgeschlossen am"
+
+#: models/projects.py:85
+msgid "Projects"
+msgstr "Projekte"
+
+#: models/projects.py:120
+msgid "A project with dependent records cannot change workshop."
+msgstr "Ein Projekt mit abhängigen Einträgen kann die Werkstatt nicht wechseln."
+
+#: models/projects.py:126
+msgid "The blueprint must belong to the project's workshop."
+msgstr "Der Bauplan muss zur Werkstatt des Projekts gehören."
+
+#: models/projects.py:186 models/projects.py:192 models/projects.py:235
+msgid "Project status history entries cannot be changed."
+msgstr "Einträge im Projektstatusverlauf können nicht geändert werden."
+
+#: models/projects.py:189 models/projects.py:239
+msgid "Project status history entries cannot be deleted."
+msgstr "Einträge im Projektstatusverlauf können nicht gelöscht werden."
+
+#: models/projects.py:195
+msgid "Bulk creation of status history is not supported."
+msgstr "Statusverläufe können nicht gesammelt angelegt werden."
+
+#: models/projects.py:211
+msgid "Previous status"
+msgstr "Vorheriger Status"
+
+#: models/projects.py:221
+msgid "Project status change"
+msgstr "Projektstatusänderung"
+
+#: models/projects.py:222
+msgid "Project status changes"
+msgstr "Projektstatusänderungen"
+
+#: models/projects.py:246
+msgid "Scheduled"
+msgstr "Eingeplant"
+
+#: models/projects.py:248
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+#: models/projects.py:258
+msgid "Starts at"
+msgstr "Beginn"
+
+#: models/projects.py:258
+msgid "When work is planned to begin."
+msgstr "Geplanter Arbeitsbeginn."
+
+#: models/projects.py:266
+msgid "Project schedule entry"
+msgstr "Projekttermin"
+
+#: models/projects.py:267
+msgid "Project schedule entries"
+msgstr "Projekttermine"
+
+#: models/projects.py:284
+msgid "Reservations must belong to the project's workshop."
+msgstr "Reservierungen müssen zur Werkstatt des Projekts gehören."
+
+#: models/projects.py:302
+msgid "Schedule entry"
+msgstr "Termin"
+
+#: models/projects.py:322
+msgid "Project stock reservation"
+msgstr "Bestandsreservierung für ein Projekt"
+
+#: models/projects.py:323
+msgid "Project stock reservations"
+msgstr "Bestandsreservierungen für Projekte"
+
+#: models/projects.py:344
+msgid "The material must belong to the project's workshop."
+msgstr "Das Material muss zur Werkstatt des Projekts gehören."
+
+#: models/projects.py:370
+msgid "Processes"
+msgstr "Prozesse"
+
+#: models/projects.py:389
+msgid "Step number"
+msgstr "Schrittnummer"
+
+#: models/projects.py:392
+msgid "Instructions"
+msgstr "Anleitung"
+
+#: models/projects.py:395 models/projects.py:461
+msgid "Process step"
+msgstr "Prozessschritt"
+
+#: models/projects.py:396
+msgid "Process steps"
+msgstr "Prozessschritte"
+
+#: models/projects.py:416 models/projects.py:423
+msgid "Change activity ownership through the model instance."
+msgstr "Ändere die Zuordnung einer Aktivität über die Modellinstanz."
+
+#: models/projects.py:429
+msgid "Create activities through the model instance."
+msgstr "Lege Aktivitäten über die Modellinstanz an."
+
+#: models/projects.py:438
+msgid "Success"
+msgstr "Erfolg"
+
+#: models/projects.py:439
+msgid "Failure"
+msgstr "Fehlschlag"
+
+#: models/projects.py:440
+msgid "Partial success"
+msgstr "Teilerfolg"
+
+#: models/projects.py:466
+msgid "The process step this activity follows."
+msgstr "Prozessschritt, dem diese Aktivität folgt."
+
+#: models/projects.py:487
+msgid "Cost"
+msgstr "Kosten"
+
+#: models/projects.py:492
+msgid "The cost associated with this activity."
+msgstr "Kosten für diese Aktivität."
+
+#: models/projects.py:494
+msgid "Outcome"
+msgstr "Ergebnis"
+
+#: models/projects.py:497 models/projects.py:743
+msgid "Recorded by"
+msgstr "Erfasst von"
+
+#: models/projects.py:502
+msgid "The user who recorded this activity, if known."
+msgstr "Benutzer, der diese Aktivität erfasst hat, sofern bekannt."
+
+#: models/projects.py:505
+msgid "Planned for"
+msgstr "Geplant für"
+
+#: models/projects.py:508
+msgid "Planned start time."
+msgstr "Geplanter Beginn."
+
+#: models/projects.py:514
+msgid "Use when the time is known."
+msgstr "Verwenden, wenn die Uhrzeit bekannt ist."
+
+#: models/projects.py:523
+msgid "Activities"
+msgstr "Aktivitäten"
+
+#: models/projects.py:535
+msgid "The workshop must match linked transactions."
+msgstr "Die Werkstatt muss mit den verknüpften Buchungen übereinstimmen."
+
+#: models/projects.py:541
+msgid "The project must match linked transactions."
+msgstr "Das Projekt muss mit den verknüpften Buchungen übereinstimmen."
+
+#: models/projects.py:545
+msgid "Select a workshop for this activity."
+msgstr "Wähle eine Werkstatt für diese Aktivität aus."
+
+#: models/projects.py:547
+msgid "The project must belong to the activity's workshop."
+msgstr "Das Projekt muss zur Werkstatt der Aktivität gehören."
+
+#: models/projects.py:554
+msgid "The process must belong to the activity's workshop."
+msgstr "Der Prozess muss zur Werkstatt der Aktivität gehören."
+
+#: models/projects.py:562
+msgid "The blueprint must belong to the activity's workshop."
+msgstr "Der Bauplan muss zur Werkstatt der Aktivität gehören."
+
+#: models/projects.py:570
+msgid "The equipment must belong to the activity's workshop."
+msgstr "Die Ausrüstung muss zur Werkstatt der Aktivität gehören."
+
+#: models/projects.py:577
+msgid "The cost must belong to the activity's workshop."
+msgstr "Die Kosten müssen zur Werkstatt der Aktivität gehören."
+
+#: models/projects.py:614
+msgid "Activity measurement"
+msgstr "Aktivitätsmessung"
+
+#: models/projects.py:615
+msgid "Activity measurements"
+msgstr "Aktivitätsmessungen"
+
+#: models/projects.py:631
+msgid "Waste"
+msgstr "Abfall"
+
+#: models/projects.py:665
+msgid "Inventory line"
+msgstr "Bestandsposition"
+
+#: models/projects.py:670
+msgid "Optional posted inventory line for this material and activity."
+msgstr "Optionale gebuchte Bestandsposition für dieses Material und diese Aktivität."
+
+#: models/projects.py:675
+msgid "Activity material"
+msgstr "Aktivitätsmaterial"
+
+#: models/projects.py:676
+msgid "Activity materials"
+msgstr "Aktivitätsmaterialien"
+
+#: models/projects.py:690
+msgid "The material must belong to the activity's workshop."
+msgstr "Das Material muss zur Werkstatt der Aktivität gehören."
+
+#: models/projects.py:692
+msgid "Enter a quantity when selecting a unit."
+msgstr "Gib bei Auswahl einer Einheit eine Menge ein."
+
+#: models/projects.py:694
+msgid "Select the unit of the quantity."
+msgstr "Wähle die Einheit der Menge aus."
+
+#: models/projects.py:698
+msgid "Select a posted inventory line."
+msgstr "Wähle eine gebuchte Bestandsposition aus."
+
+#: models/projects.py:704
+msgid "The inventory line must match the material and activity."
+msgstr "Die Bestandsposition muss zum Material und zur Aktivität passen."
+
+#: models/projects.py:710
+msgid "The inventory line direction must match the material role."
+msgstr "Die Richtung der Bestandsbewegung muss zur Rolle des Materials passen."
+
+#: models/projects.py:748
+msgid "The user who recorded this feedback, if known."
+msgstr "Benutzer, der diese Rückmeldung erfasst hat, sofern bekannt."
+
+#: models/projects.py:755 models/projects.py:782
+msgid "Feedback"
+msgstr "Rückmeldung"
+
+#: models/projects.py:756
+msgctxt "plural"
+msgid "Feedback"
+msgstr "Rückmeldungen"
+
+#: models/projects.py:787
+msgid "Content type"
+msgstr "Inhaltstyp"
+
+#: models/projects.py:789
+msgid "File"
+msgstr "Datei"
+
+#: models/projects.py:792
+msgid "Feedback media"
+msgstr "Medium zur Rückmeldung"
+
+#: models/projects.py:793
+msgctxt "plural"
+msgid "Feedback media"
+msgstr "Medien zur Rückmeldung"
+
+#: services.py:32
+msgid "Stock balances require saved materials."
+msgstr "Für die Bestandsberechnung müssen die Materialien gespeichert sein."
+
+#: services.py:35
+msgid "Stock balances require materials from one database."
+msgstr "Für die Bestandsberechnung müssen die Materialien aus derselben Datenbank stammen."
+
+#: services.py:62
+msgid "months must be at least 1."
+msgstr "months muss mindestens 1 sein."
+
+#: services.py:63
+msgid "as_of must be timezone-aware."
+msgstr "as_of muss eine Zeitzone enthalten."
+
+#: services.py:199
+msgid "Last week"
+msgstr "Letzte Woche"
+
+#: services.py:200
+msgid "Current quarter"
+msgstr "Aktuelles Quartal"
+
+#: services.py:201
+msgid "Year to date"
+msgstr "Seit Jahresbeginn"
+
+#: templates/admin/crafttally_index.html:6
+msgid "Craft Tally dashboard"
+msgstr "Craft Tally-Übersicht"
+
+#: templates/admin/crafttally_index.html:29
+msgid "Projects by status"
+msgstr "Projekte nach Status"
+
+#: templates/admin/crafttally_index.html:43
+msgid "Material costs"
+msgstr "Materialkosten"
+
+#: templates/admin/crafttally_index.html:68
+msgid "Last made"
+msgstr "Zuletzt hergestellt"
+
+#: templates/admin/crafttally_index.html:95
+msgid "No blueprints yet."
+msgstr "Noch keine Baupläne."
+
+#: templates/admin/crafttally_index.html:100
+msgid "Inventory activity"
+msgstr "Bestandsverlauf"
+
+#: templates/admin/crafttally_index.html:116
+msgid "Draft"
+msgstr "Entwurf"
+
+#: templates/admin/crafttally_index.html:128
+msgid "No inventory movements recorded yet."
+msgstr "Noch keine Bestandsbewegungen erfasst."
+
+#: templates/admin/crafttally_index.html:133
+msgid "Input materials"
+msgstr "Eingangsmaterialien"
+
+#: templates/admin/crafttally_index.html:160
+msgid "No materials tracked."
+msgstr "Noch keine Materialien erfasst."

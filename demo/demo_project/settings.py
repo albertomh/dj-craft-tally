@@ -9,6 +9,7 @@ ALLOWED_HOSTS = ["localhost", "127.0.0.1", "[::1]"]
 LANGUAGE_CODE = "en-gb"
 LANGUAGES = [
     ("en-gb", "English (UK)"),
+    ("de-de", "Deutsch"),
     ("es-es", "Español"),
     ("fr-fr", "Français"),
 ]
