@@ -1,6 +1,7 @@
 from typing import ClassVar
 
 from django.contrib import admin
+from django.utils.translation import gettext_lazy as _
 
 from dj_craft_tally.admin._utils import _WIDE_TEXTAREA_MIN_WIDTH, textarea_overrides
 from dj_craft_tally.models import Unit, Workshop, WorkshopMembership
@@ -10,7 +11,7 @@ from dj_craft_tally.models import Unit, Workshop, WorkshopMembership
 class UnitAdmin(admin.ModelAdmin):
     list_display: ClassVar = (
         "symbol",
-        "name",
+        "unit_name",
         "dimension",
         "base_unit",
         "scale_to_base",
@@ -18,14 +19,19 @@ class UnitAdmin(admin.ModelAdmin):
     )
     list_filter: ClassVar = ("dimension",)
     search_fields: ClassVar = ("code", "name", "symbol")
+    exclude: ClassVar = ("name",)
     readonly_fields: ClassVar = (
         "symbol",
-        "name",
+        "unit_name",
         "dimension",
         "base_unit",
         "scale_to_base",
         "display_decimal_places",
     )
+
+    @admin.display(description=_("Name"), ordering="name")
+    def unit_name(self, obj: Unit) -> str:
+        return obj.display_name
 
     def has_change_permission(self, request, obj=None) -> bool:
         return False

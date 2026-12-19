@@ -6,6 +6,7 @@ from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError
 from django.test import RequestFactory
+from django.utils.translation import override
 
 from dj_craft_tally.models import Unit
 
@@ -46,6 +47,29 @@ def test_initial_units_define_dimensions_and_base_scales() -> None:
         "imp_gal",
     }
     assert Unit.objects.get(code="item").display_decimal_places == 0
+
+
+@pytest.mark.django_db
+def test_standard_unit_names_follow_the_reader_without_changing_data():
+    unit = Unit.objects.get(code="kg")
+    unit_admin = admin.site._registry[Unit]
+    for language, expected in (
+        ("es-es", "Kilogramo"),
+        ("fr-fr", "Kilogramme"),
+        ("de-de", "Kilogramm"),
+        ("en-gb", "Kilogram"),
+    ):
+        with override(language):
+            assert unit.display_name == expected
+            assert unit_admin.unit_name(unit) == expected
+            assert unit.name == "Kilogram"
+            assert str(unit) == "kg"
+
+
+@override("de-de")
+def test_custom_unit_names_are_not_translation_keys():
+    assert Unit(code="custom", name="Gram").display_name == "Gram"
+    assert Unit(code="kg", name="Mass").display_name == "Mass"
 
 
 @pytest.mark.django_db

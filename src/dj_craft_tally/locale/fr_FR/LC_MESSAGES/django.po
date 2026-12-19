@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dj-craft-tally\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 21:31+0000\n"
-"PO-Revision-Date: 2026-12-16 21:32+0000\n"
+"POT-Creation-Date: 2026-12-19 18:24+0000\n"
+"PO-Revision-Date: 2026-12-19 18:21+0000\n"
 "Last-Translator: Codex\n"
 "Language-Team: French\n"
 "Language: fr_FR\n"
@@ -42,6 +42,13 @@ msgstr "Projet"
 #: models/projects.py:511
 msgid "Occurred at"
 msgstr "Date et heure"
+
+#: admin/core.py:32 models/core.py:25 models/core.py:136 models/core.py:227
+#: models/equipment.py:36 models/materials.py:91 models/materials.py:414
+#: models/projects.py:65 models/projects.py:364 models/projects.py:391
+#: models/projects.py:458 models/projects.py:598
+msgid "Name"
+msgstr "Nom"
 
 #: admin/currency.py:62 models/finance.py:31
 msgid "Amount"
@@ -110,165 +117,258 @@ msgstr "Stock disponible"
 msgid "Exact: %(value)s"
 msgstr "Valeur exacte : %(value)s"
 
-#: models/core.py:24 models/core.py:105 models/core.py:189
-#: models/equipment.py:36 models/materials.py:91 models/materials.py:414
-#: models/projects.py:65 models/projects.py:364 models/projects.py:391
-#: models/projects.py:458 models/projects.py:598
-msgid "Name"
-msgstr "Nom"
-
-#: models/core.py:25 models/finance.py:29 models/materials.py:99
+#: models/core.py:26 models/finance.py:29 models/materials.py:99
 #: models/materials.py:429 models/projects.py:77 models/projects.py:365
 msgid "Description"
 msgstr "Description"
 
-#: models/core.py:27 models/core.py:61 models/finance.py:28
+#: models/core.py:28 models/core.py:62 models/finance.py:28
 #: models/materials.py:101 models/materials.py:431 models/projects.py:79
 #: models/projects.py:751
 msgid "Created at"
 msgstr "Date de création"
 
-#: models/core.py:31 models/core.py:49 models/equipment.py:32
+#: models/core.py:32 models/core.py:50 models/equipment.py:32
 #: models/finance.py:24 models/inventory.py:50 models/materials.py:86
 #: models/materials.py:410 models/projects.py:61 models/projects.py:360
 #: models/projects.py:445 templates/admin/crafttally_index.html:138
 msgid "Workshop"
 msgstr "Atelier"
 
-#: models/core.py:32 templates/admin/crafttally_index.html:12
+#: models/core.py:33 templates/admin/crafttally_index.html:12
 msgid "Workshops"
 msgstr "Ateliers"
 
-#: models/core.py:43
+#: models/core.py:44
 msgid "Owner"
 msgstr "Propriétaire"
 
-#: models/core.py:44
+#: models/core.py:45
 msgid "Member"
 msgstr "Membre"
 
-#: models/core.py:55
+#: models/core.py:56
 msgid "User"
 msgstr "Utilisateur"
 
-#: models/core.py:59 models/materials.py:343 models/projects.py:646
+#: models/core.py:60 models/materials.py:343 models/projects.py:646
 msgid "Role"
 msgstr "Rôle"
 
-#: models/core.py:65
+#: models/core.py:66
 msgid "Workshop membership"
 msgstr "Membre de l’atelier"
 
-#: models/core.py:66
+#: models/core.py:67
 msgid "Workshop memberships"
 msgstr "Membres de l’atelier"
 
-#: models/core.py:76
+#: models/core.py:77
 #, python-format
 msgid "%(user)s in %(workshop)s"
 msgstr "%(user)s dans l’atelier %(workshop)s"
 
+#: models/core.py:85
+msgid "Item"
+msgstr "Unité"
+
+#: models/core.py:86
+msgid "Gram"
+msgstr "Gramme"
+
+#: models/core.py:87
+msgid "Kilogram"
+msgstr "Kilogramme"
+
+#: models/core.py:88
+msgid "Millilitre"
+msgstr "Millilitre"
+
+#: models/core.py:89
+msgid "Litre"
+msgstr "Litre"
+
+#: models/core.py:90
+msgid "Millimetre"
+msgstr "Millimètre"
+
 #: models/core.py:91
+msgid "Centimetre"
+msgstr "Centimètre"
+
+#: models/core.py:92
+msgid "Metre"
+msgstr "Mètre"
+
+#: models/core.py:93
+msgid "Square millimetre"
+msgstr "Millimètre carré"
+
+#: models/core.py:94
+msgid "Square centimetre"
+msgstr "Centimètre carré"
+
+#: models/core.py:95
+msgid "Square metre"
+msgstr "Mètre carré"
+
+#: models/core.py:96
+msgid "Ounce"
+msgstr "Once"
+
+#: models/core.py:97
+msgid "Pound"
+msgstr "Livre"
+
+#: models/core.py:98
+msgid "Inch"
+msgstr "Pouce"
+
+#: models/core.py:99
+msgid "Foot"
+msgstr "Pied"
+
+#: models/core.py:100
+msgid "Yard"
+msgstr "Yard"
+
+#: models/core.py:101
+msgid "Square inch"
+msgstr "Pouce carré"
+
+#: models/core.py:102
+msgid "Square foot"
+msgstr "Pied carré"
+
+#: models/core.py:103
+msgid "Square yard"
+msgstr "Yard carré"
+
+#: models/core.py:104
+msgid "Imperial pint"
+msgstr "Pinte impériale"
+
+#: models/core.py:105
+msgid "Imperial quart"
+msgstr "Quart impérial"
+
+#: models/core.py:106
+msgid "Imperial gallon"
+msgstr "Gallon impérial"
+
+#: models/core.py:107
+msgid "Second"
+msgstr "Seconde"
+
+#: models/core.py:108
+msgid "Minute"
+msgstr "Minute"
+
+#: models/core.py:109
+msgid "Hour"
+msgstr "Heure"
+
+#: models/core.py:122
 msgid "Count"
 msgstr "Nombre"
 
-#: models/core.py:92
+#: models/core.py:123
 msgid "Mass"
 msgstr "Masse"
 
-#: models/core.py:93
+#: models/core.py:124
 msgid "Volume"
 msgstr "Volume"
 
-#: models/core.py:94
+#: models/core.py:125
 msgid "Length"
 msgstr "Longueur"
 
-#: models/core.py:95
+#: models/core.py:126
 msgid "Area"
 msgstr "Surface"
 
-#: models/core.py:96
+#: models/core.py:127
 msgid "Time"
 msgstr "Temps"
 
-#: models/core.py:100 models/core.py:188
+#: models/core.py:131 models/core.py:226
 msgid "Code"
 msgstr "Code"
 
-#: models/core.py:103
+#: models/core.py:134
 msgid "A stable identifier, such as g, mL, or item."
 msgstr "Choisissez un code permanent, par exemple g, mL ou pièce."
 
-#: models/core.py:106 models/core.py:190
+#: models/core.py:137 models/core.py:228
 msgid "Symbol"
 msgstr "Symbole"
 
-#: models/core.py:107
+#: models/core.py:138
 msgid "Dimension"
 msgstr "Dimension"
 
-#: models/core.py:110
+#: models/core.py:141
 msgid "Base unit"
 msgstr "Unité de base"
 
-#: models/core.py:115
+#: models/core.py:146
 msgid "Unit in which the conversion scale is expressed, if known."
 msgstr "Unité de référence pour la conversion, si vous la connaissez."
 
-#: models/core.py:118
+#: models/core.py:149
 msgid "Decimal places"
 msgstr "Décimales"
 
-#: models/core.py:121
+#: models/core.py:152
 msgid "Decimal places used when displaying quantities in this unit."
 msgstr "Nombre de décimales à afficher pour cette unité."
 
-#: models/core.py:124
+#: models/core.py:155
 msgid "Conversion factor"
 msgstr "Facteur de conversion"
 
-#: models/core.py:132
+#: models/core.py:163
 msgid "How many base units this unit represents within its dimension."
 msgstr "Nombre d’unités de base par unité de mesure."
 
-#: models/core.py:136 models/projects.py:607 models/projects.py:657
+#: models/core.py:167 models/projects.py:607 models/projects.py:657
 msgid "Unit"
 msgstr "Unité"
 
-#: models/core.py:137
+#: models/core.py:168
 msgid "Units"
 msgstr "Unités"
 
-#: models/core.py:163
+#: models/core.py:201
 msgid "A base unit must have a scale of 1."
 msgstr "Le facteur de conversion de l’unité de base doit être égal à 1."
 
-#: models/core.py:169
+#: models/core.py:207
 msgid "The base unit must have the same dimension."
 msgstr "Choisissez une unité de base de même dimension."
 
-#: models/core.py:175
+#: models/core.py:213
 msgid "The base unit must refer to itself and have a scale of 1."
 msgstr "L’unité de base doit se référer à elle-même et avoir un facteur de 1."
 
-#: models/core.py:185
+#: models/core.py:223
 msgid "Prefix"
 msgstr "Avant le montant"
 
-#: models/core.py:186
+#: models/core.py:224
 msgid "Suffix"
 msgstr "Après le montant"
 
-#: models/core.py:192
+#: models/core.py:230
 msgid "Symbol position"
 msgstr "Position du symbole"
 
-#: models/core.py:199 models/finance.py:38
+#: models/core.py:237 models/finance.py:38
 msgid "Currency"
 msgstr "Devise"
 
-#: models/core.py:200
+#: models/core.py:238
 msgid "Currencies"
 msgstr "Devises"
 
@@ -377,8 +477,7 @@ msgstr "Lot de matériau"
 
 #: models/finance.py:75
 msgid "The whole transaction is the cost of this lot; income cannot be linked."
-msgstr ""
-"La totalité de la dépense est affectée au lot. Les recettes sont exclues."
+msgstr "La totalité de la dépense est affectée au lot. Les recettes sont exclues."
 
 #: models/finance.py:88
 msgid "Financial transaction"
@@ -560,8 +659,7 @@ msgstr "Impossible de changer d’atelier pour un matériau en cours d’utilisa
 
 #: models/materials.py:173
 msgid "The stock unit cannot change while quantities depend on it."
-msgstr ""
-"Impossible de modifier l’unité de stock tant que des quantités en dépendent."
+msgstr "Impossible de modifier l’unité de stock tant que des quantités en dépendent."
 
 #: models/materials.py:208 models/materials.py:295
 msgid "A lot's material and received quantity cannot be changed."
@@ -600,8 +698,7 @@ msgid "Reorder threshold"
 msgstr "Seuil de réapprovisionnement"
 
 #: models/materials.py:351
-msgid ""
-"Minimum quantity to retain in the material's stock unit before reordering."
+msgid "Minimum quantity to retain in the material's stock unit before reordering."
 msgstr "Quantité minimale à conserver, dans l’unité de stock du matériau."
 
 #: models/materials.py:356
@@ -698,8 +795,7 @@ msgstr "Impossible de modifier l’historique des états du projet."
 
 #: models/projects.py:189 models/projects.py:239
 msgid "Project status history entries cannot be deleted."
-msgstr ""
-"Impossible de supprimer une entrée de l’historique des états du projet."
+msgstr "Impossible de supprimer une entrée de l’historique des états du projet."
 
 #: models/projects.py:195
 msgid "Bulk creation of status history is not supported."
@@ -923,9 +1019,7 @@ msgstr "La ligne doit concerner le même matériau et la même activité."
 
 #: models/projects.py:710
 msgid "The inventory line direction must match the material role."
-msgstr ""
-"Utilisez une quantité positive pour les sorties et négative pour les entrées "
-"et les pertes."
+msgstr "Utilisez une quantité positive pour les sorties et négative pour les entrées et les pertes."
 
 #: models/projects.py:748
 msgid "The user who recorded this feedback, if known."
