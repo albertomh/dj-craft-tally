@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/albertomh/dj-craft-tally/compare/0.12.0...0.13.0) (2026-12-19)
+
+
+### Features
+
+* **i18n:** Localise standard unit names for the active language ([#149](https://github.com/albertomh/dj-craft-tally/issues/149)) ([5395c7f](https://github.com/albertomh/dj-craft-tally/commit/5395c7fd7338f734cd153310b9cc5f93bd2562b1))
+
 ## [0.12.0](https://github.com/albertomh/dj-craft-tally/compare/0.11.1...0.12.0) (2026-12-17)
 
 
