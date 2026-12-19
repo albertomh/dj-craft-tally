@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext, gettext_noop
 from django.utils.translation import gettext_lazy as _
 
 from dj_craft_tally.identifiers import uuid7
@@ -79,6 +80,36 @@ class WorkshopMembership(models.Model):
         }
 
 
+# Match both values from the seed migration so a renamed unit stays as entered.
+_STANDARD_UNIT_NAMES = {
+    "item": gettext_noop("Item"),
+    "g": gettext_noop("Gram"),
+    "kg": gettext_noop("Kilogram"),
+    "mL": gettext_noop("Millilitre"),
+    "L": gettext_noop("Litre"),
+    "mm": gettext_noop("Millimetre"),
+    "cm": gettext_noop("Centimetre"),
+    "m": gettext_noop("Metre"),
+    "mm2": gettext_noop("Square millimetre"),
+    "cm2": gettext_noop("Square centimetre"),
+    "m2": gettext_noop("Square metre"),
+    "oz": gettext_noop("Ounce"),
+    "lb": gettext_noop("Pound"),
+    "in": gettext_noop("Inch"),
+    "ft": gettext_noop("Foot"),
+    "yd": gettext_noop("Yard"),
+    "in2": gettext_noop("Square inch"),
+    "ft2": gettext_noop("Square foot"),
+    "yd2": gettext_noop("Square yard"),
+    "imp_pt": gettext_noop("Imperial pint"),
+    "imp_qt": gettext_noop("Imperial quart"),
+    "imp_gal": gettext_noop("Imperial gallon"),
+    "s": gettext_noop("Second"),
+    "min": gettext_noop("Minute"),
+    "h": gettext_noop("Hour"),
+}
+
+
 class Unit(models.Model):
     """A global unit of measure used for inventory and outputs.
 
@@ -149,6 +180,13 @@ class Unit(models.Model):
                 name="unit_scale_to_base_within_range",
             ),
         )
+
+    @property
+    def display_name(self) -> str:
+        """Translate the standard unit names in the active language."""
+        if _STANDARD_UNIT_NAMES.get(self.code) == self.name:
+            return gettext(self.name)
+        return self.name
 
     def __str__(self) -> str:
         return self.symbol

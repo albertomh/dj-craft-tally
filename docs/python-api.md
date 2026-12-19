@@ -3,6 +3,12 @@
 Import models from `dj_craft_tally.models`. The Django app label is `crafttally`. Use `Decimal`
 for quantities and amounts.
 
+## Display unit names
+
+Use `unit.display_name` for the standard unit name in the active Django language.
+Custom units and renamed standard units keep their stored names. The `name`,
+`code` and `symbol` fields stay unchanged, and `str(unit)` returns the symbol.
+
 ## Post inventory
 
 ```python
