@@ -32,7 +32,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
       - run: uv sync --group docs --frozen
       - run: uv run zensical build --clean
-      - uses: actions/upload-pages-artifact@v5.0.0
+      - uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: site
           name: github-pages-${{ github.run_attempt }}
