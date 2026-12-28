@@ -71,7 +71,7 @@ jobs:
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.5"
-      - uses: wntrblm/nox@2026.10.20
+      - uses: wntrblm/nox@2026.12.24
       - id: set-matrix
         run: echo "session=$(uvx nox --json -l -s test | jq -c '[.[].session]')" >> "$GITHUB_OUTPUT"
 
@@ -92,7 +92,7 @@ jobs:
         with:
           version: "0.12.5"
           enable-cache: true
-      - uses: wntrblm/nox@2026.10.20
+      - uses: wntrblm/nox@2026.12.24
       - run: nox -s "$NOX_SESSION"
         env:
           NOX_SESSION: ${{ matrix.session }}
